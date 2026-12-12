@@ -21,6 +21,6 @@ var theme=new ThemeManager();theme.apply(Boolean.parseBoolean(cfg.get("oscuro"))
 var frame=new MainFrame(()->theme.apply(!Boolean.parseBoolean(cfg.get("oscuro")),cfg.num("escala"),true));
 var tasks=new SwingTaskRunner(frame::error,frame::busy);
 theme.listen(e->{cfg.set("oscuro",e.getNewValue());tasks.run(()->{cfg.save();return true;},ok->{});});
-tasks.run(repo::findAll,lista->frame.status.setText(lista.size()+t("_reportes_locales")));frame.showPage(0);frame.setVisible(true);
+var tiles=new Teselas(cfg);var mapa=new co.edu.unicartagena.poo.radar.ui.mapa.MapaAdapter(cfg,tiles,tasks);var desktop=new Escritorio(frame,service,tasks,mapa);frame.showPage(0);frame.setVisible(true);
 if(Boolean.getBoolean("ruc.smoke"))new Timer(2000,e->System.exit(frame.isShowing()?0:1)).start();
 });}}
