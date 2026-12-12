@@ -16,7 +16,7 @@ private Consumer<Incidente> seleccionar=i->{};private Consumer<Coordenada> coloc
 private final Map<Point,List<Incidente>> grupos=new LinkedHashMap<>();
 private String base=t("sin_mapa_base");
 public MapaAdapter(AppConfig cfg,Teselas tiles,TaskRunner runner){
-this.tiles=tiles;tasks=runner;setTileFactory(new DefaultTileFactory(new OSMTileFactoryInfo()));setZoom(19-(int)cfg.num("zoom"));setCenterPosition(new GeoPosition(cfg.num("lat"),cfg.num("lon")));setOverlayPainter((g,m,w,h)->pintar(g));setFocusable(true);
+this.tiles=tiles;radio=cfg.num("radioZona");tasks=runner;setTileFactory(new DefaultTileFactory(new OSMTileFactoryInfo()));setZoom(19-(int)cfg.num("zoom"));setCenterPosition(new GeoPosition(cfg.num("lat"),cfg.num("lon")));setOverlayPainter((g,m,w,h)->pintar(g));setFocusable(true);
 var mouse=new MouseAdapter(){
 public void mouseWheelMoved(MouseWheelEvent e){zoom(-e.getWheelRotation());}
 public void mousePressed(MouseEvent e){requestFocusInWindow();inicio=e.getPoint();arrastre=modo&&punto!=null&&pos(punto).distance(inicio)<20;}
@@ -58,8 +58,12 @@ if(!memoria.containsKey(key)){memoria.put(key,null);tasks.run(()->tiles.leer(key
 var img=memoria.get(key);if(img!=null&&img.img()!=null){g.drawImage(img.img(),x*256-view.x,y*256-view.y,null);estado=img.red()?t("en_linea"):t("cache");}}
 if(!base.equals(estado)){base=estado;SwingUtilities.invokeLater(this::actualizar);}
 }
+private List<GeoCluster.Zona> zonas=List.of();private boolean visibles;private double radio;
+public void zonas(List<GeoCluster.Zona> z){zonas=z;repaint();}
+public void mostrarZonas(boolean b){visibles=b;repaint();}
 private void pintar(Graphics2D g){
 g.setRenderingHint(RenderingHints.KEY_ANTIALIASING,RenderingHints.VALUE_ANTIALIAS_ON);grupos.clear();
+if(visibles)for(var z:zonas){Point centro=pos(z.centro());int r=(int)Math.max(22,radio*Math.pow(2,19-getZoom())/(156543*Math.cos(Math.toRadians(z.centro().lat()))));g.setColor(new Color(211,61,79,55));g.fillOval(centro.x-r,centro.y-r,r*2,r*2);g.setColor(new Color(0xae2944));g.drawOval(centro.x-r,centro.y-r,r*2,r*2);g.drawString(""+z.cantidad(),centro.x,centro.y-r-3);}
 var cells=new LinkedHashMap<Point,List<Incidente>>();
 for(var i:items){var p=pos(i.d().coord());if(!getVisibleRect().contains(p))continue;
 var key=getZoom()>=6?new Point(p.x/48,p.y/48):p;cells.computeIfAbsent(key,k->new ArrayList<>()).add(i);}
