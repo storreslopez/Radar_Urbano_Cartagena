@@ -21,6 +21,6 @@ var theme=new ThemeManager();theme.apply(Boolean.parseBoolean(cfg.get("oscuro"))
 var frame=new MainFrame(()->theme.apply(!Boolean.parseBoolean(cfg.get("oscuro")),cfg.num("escala"),true));
 var tasks=new SwingTaskRunner(frame::error,frame::busy);
 theme.listen(e->{cfg.set("oscuro",e.getNewValue());tasks.run(()->{cfg.save();return true;},ok->{});});
-var tiles=new Teselas(cfg);var mapa=new co.edu.unicartagena.poo.radar.ui.mapa.MapaAdapter(cfg,tiles,tasks);var desktop=new Escritorio(frame,service,tasks,mapa,new FotoService(cfg.home.resolve("data/fotos")),()->new co.edu.unicartagena.poo.radar.ui.mapa.MapaAdapter(cfg,tiles,tasks),new Ubicaciones(tasks,cfg),new co.edu.unicartagena.poo.radar.location.Geocodificador(),tiles);frame.showPage(0);frame.setVisible(true);
+var tiles=new Teselas(cfg);var mapa=new co.edu.unicartagena.poo.radar.ui.mapa.MapaAdapter(cfg,tiles,tasks);var desktop=new Escritorio(frame,service,tasks,mapa,new FotoService(cfg.home.resolve("data/fotos")),()->new co.edu.unicartagena.poo.radar.ui.mapa.MapaAdapter(cfg,tiles,tasks),new Ubicaciones(tasks,cfg),new co.edu.unicartagena.poo.radar.location.Geocodificador(),tiles);frame.page(3,new Archivos(desktop,new Intercambio(service),new RespaldoService(db,cfg.home.resolve("backups"))));frame.showPage(0);frame.setVisible(true);
 if(Boolean.getBoolean("ruc.smoke"))new Timer(2000,e->System.exit(frame.isShowing()?0:1)).start();
 });}}
