@@ -5,7 +5,8 @@
  */
 package co.edu.unicartagena.poo.radar.ui;
 import static co.edu.unicartagena.poo.radar.ui.Textos.t;
-import java.util.*;import java.time.*;import co.edu.unicartagena.poo.radar.domain.model.*;import co.edu.unicartagena.poo.radar.domain.rules.*;import co.edu.unicartagena.poo.radar.geo.*;import co.edu.unicartagena.poo.radar.repository.*;import co.edu.unicartagena.poo.radar.io.AppConfig;import co.edu.unicartagena.poo.radar.domain.exception.*;import co.edu.unicartagena.poo.radar.service.*;import co.edu.unicartagena.poo.radar.task.*;import co.edu.unicartagena.poo.radar.ui.*;import co.edu.unicartagena.poo.radar.ui.mapa.*;import co.edu.unicartagena.poo.radar.io.*;import javax.swing.*;import java.awt.*;import java.awt.event.*;import java.util.List;import java.util.function.*;import net.miginfocom.swing.MigLayout;import java.nio.file.*;import static co.edu.unicartagena.poo.radar.ui.Controles.*;
+import static co.edu.unicartagena.poo.radar.ui.Textos.t;
+import co.edu.unicartagena.poo.radar.location.*;import java.util.*;import java.time.*;import co.edu.unicartagena.poo.radar.domain.model.*;import co.edu.unicartagena.poo.radar.domain.rules.*;import co.edu.unicartagena.poo.radar.geo.*;import co.edu.unicartagena.poo.radar.repository.*;import co.edu.unicartagena.poo.radar.io.AppConfig;import co.edu.unicartagena.poo.radar.domain.exception.*;import co.edu.unicartagena.poo.radar.service.*;import co.edu.unicartagena.poo.radar.task.*;import co.edu.unicartagena.poo.radar.ui.*;import co.edu.unicartagena.poo.radar.ui.mapa.*;import co.edu.unicartagena.poo.radar.io.*;import javax.swing.*;import java.awt.*;import java.awt.event.*;import java.util.List;import java.util.function.*;import net.miginfocom.swing.MigLayout;import java.nio.file.*;import static co.edu.unicartagena.poo.radar.ui.Controles.*;
 /** Editor no modal de un incidente, con plantilla dinámica y localización ajustable. */
 public final class Formulario extends JDialog{
 private final Escritorio app;private final Incidente previo;private final MapaPort mini;private final String uuid;
@@ -24,7 +25,7 @@ iz.add(titulo(getTitle()),"span 2");app.s.tipos().claves().forEach(k->tipo.addIt
 iz.add(etiqueta(t("titulo")));iz.add(titulo);iz.add(etiqueta(t("severidad")));severidad.setMajorTickSpacing(1);severidad.setPaintLabels(true);severidad.setSnapToTicks(true);iz.add(severidad);
 iz.add(etiqueta(t("descripcion")));descripcion.setLineWrap(true);iz.add(new JScrollPane(descripcion));iz.add(campos,"span 2,growx");
 iz.add(boton(t("adjuntar_foto"),this::foto));iz.add(imagen,"h 96!");iz.add(etiqueta(t("evite_fotografiar_rostros_o_placas_de_vehicul")),"span 2");
-de.add(titulo(t("ubicacion")));de.add(boton(t("mi_ubicacion_"),()->app.ubicacion(this)),"right");
+de.add(titulo(t("ubicacion")));de.add(boton(t("mi_ubicacion_"),()->app.ubicaciones.elegir((Component)mini,p->usar(p.coord(),p.fuente(),p.metros()))),"right");
 de.add((Component)mini,"span 2,h 220!,growx");mini.setModoRegistro(true);mini.alColocarPunto(p->{usar(p,"MAPA",null);mini.setModoRegistro(true);mini.marcar(p);});
 de.add(boton(t("usar_punto_del_mapa"),()->{if(mini.punto()!=null)usar(mini.punto(),"MAPA",null);}),"span 2");
 de.add(etiqueta(t("latitud")));de.add(etiqueta(t("longitud")));de.add(lat);de.add(lon);de.add(origen,"span 2");de.add(etiqueta(t("barrio")));de.add(etiqueta(t("referencia")));barrio.setEditable(true);barrio.addItem("");barrios.forEach(barrio::addItem);de.add(barrio);de.add(referencia);
@@ -39,10 +40,10 @@ if(field.max()==0){var b=new JCheckBox();b.setSelected("1".equals(v));fieldUi=b;
 else if(field.max()<0){var b=new JComboBox<>(field.opciones());b.setSelectedItem(v);fieldUi=b;}else fieldUi=new JTextField(v);
 inputs.put(k,fieldUi);campos.add(etiqueta(Textos.t("campo."+k)));campos.add(fieldUi);}campos.revalidate();campos.repaint();}
 private void vista(java.awt.image.BufferedImage img){imagen.setIcon(new ImageIcon(img.getScaledInstance(-1,90,Image.SCALE_SMOOTH)));}
-private void foto(){var fc=new JFileChooser();if(fc.showOpenDialog(this)!=JFileChooser.APPROVE_OPTION)return;Path p=fc.getSelectedFile().toPath();app.tasks.run(()->app.fotos.leer(p,190),img->{archivo=p;vista(img);});}
+private void foto(){var fc=new JFileChooser();if(fc.showOpenDialog(this)!=JFileChooser.APPROVE_OPTION)return;Path p=fc.getSelectedFile().toPath();app.tasks.run(()->app.fotos.leer(p,190),img->{archivo=p;vista(img);app.tasks.run(()->new ExifLocationProvider(p).localizar(),l->{if(!l.isEmpty()&&confirma(this,t("_usar_la_ubicacion_de_la_foto_")+l.getFirst()))usar(l.getFirst().coord(),"EXIF",l.getFirst().metros());});});}
 private void guardar(){if(!guardar.isEnabled())return;inputs.values().forEach(c->c.putClientProperty("JComponent.outline",null));try{
 String[] parts=lat.getText().trim().split(",\\s*");if(parts.length==2){lat.setText(parts[0]);lon.setText(parts[1]);}
-var c=new Coordenada(Double.parseDouble(lat.getText()),Double.parseDouble(lon.getText()));if(!c.equals(posicion))usar(c,"MANUAL",null);
+var c=new Coordenada(Double.parseDouble(lat.getText()),Double.parseDouble(lon.getText()));if(!c.equals(posicion))usar(c,new ManualProvider(c).localizar().getFirst().fuente(),null);
 var m=actual().inicial();for(String k:m.keySet())m.put(k,switch(inputs.get(k)){case JCheckBox b->b.isSelected()?"1":"0";case JComboBox<?> b->b.getSelectedItem().toString();case JTextField b->b.getText().trim().replace(',','.');default->"";});
 var factory=actual().fabrica();var i=factory.apply(datos(c,previo==null?"":previo.d().foto()),m);ValidadorIncidente.validar(i,app.s.tipos());
 if(!app.s.ciudad().contiene(c)&&!confirma(this,t("punto_fuera_de_cartagena_desea_continuar_")))return;
