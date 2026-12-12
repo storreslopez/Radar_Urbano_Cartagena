@@ -4,9 +4,23 @@
  * Autores: Santiago Torres, Estiben Yesid, Jeishler Yepes
  */
 package co.edu.unicartagena.poo.radar.ui.mapa;
-import java.util.*;import java.time.*;import co.edu.unicartagena.poo.radar.domain.model.*;import co.edu.unicartagena.poo.radar.domain.rules.*;import co.edu.unicartagena.poo.radar.geo.*;import co.edu.unicartagena.poo.radar.task.*;import co.edu.unicartagena.poo.radar.repository.*;import java.util.function.*;
+
+import co.edu.unicartagena.poo.radar.domain.model.*;
+import co.edu.unicartagena.poo.radar.domain.rules.*;
+import co.edu.unicartagena.poo.radar.geo.*;
+import co.edu.unicartagena.poo.radar.repository.*;
+import co.edu.unicartagena.poo.radar.task.*;
+import java.time.*;
+import java.util.*;
+import java.util.function.*;
+
 /** Carga y filtra reportes antes de actualizar la vista. */
-public record MapaPresenter(MapaPort vista,TaskRunner tasks,IncidenteRepository repo){
-public void cargar(Consumer<List<Incidente>> done){tasks.run(repo::findAll,done);}
-public void filtrar(List<Incidente> datos,Predicate<Incidente> filtro){vista.setMarcadores(datos.stream().filter(filtro).toList());}
+public record MapaPresenter(MapaPort vista, TaskRunner tasks, IncidenteRepository repo) {
+  public void cargar(Consumer<List<Incidente>> done) {
+    tasks.run(repo::findAll, done);
+  }
+
+  public void filtrar(List<Incidente> datos, Predicate<Incidente> filtro) {
+    vista.setMarcadores(datos.stream().filter(filtro).toList());
+  }
 }

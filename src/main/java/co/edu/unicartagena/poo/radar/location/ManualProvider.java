@@ -4,6 +4,15 @@
  * Autores: Santiago Torres, Estiben Yesid, Jeishler Yepes
  */
 package co.edu.unicartagena.poo.radar.location;
-import co.edu.unicartagena.poo.radar.domain.model.Coordenada;import java.util.*;import java.nio.file.*;import java.io.*;
+
+import co.edu.unicartagena.poo.radar.domain.model.Coordenada;
+import java.io.*;
+import java.nio.file.*;
+import java.util.*;
+
 /** Posición indicada explícitamente por el operador. */
-public record ManualProvider(Coordenada c) implements LocationProvider{public List<Posicion> localizar(){return List.of(new Posicion(c,"MANUAL",null));}}
+public record ManualProvider(Coordenada c) implements LocationProvider {
+  public List<Posicion> localizar() {
+    return List.of(new Posicion(c, "MANUAL", null));
+  }
+}

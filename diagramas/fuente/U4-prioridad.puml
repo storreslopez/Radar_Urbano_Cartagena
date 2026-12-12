@@ -1,0 +1,23 @@
+' Proyecto final de Programación Orientada a Objetos, periodo 2026-2
+' Universidad de Cartagena, Programa de Ingeniería de Sistemas
+' Autores: Santiago Torres, Estiben Yesid, Jeishler Yepes
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam classBackgroundColor #EAF5F5
+skinparam classBorderColor #0B6E8A
+skinparam ArrowColor #105567
+skinparam dpi 155
+title Cálculo de reincidencia
+IncidenteService -> IncidenteRepository : findCercanos()
+IncidenteRepository -> SqliteIncidenteRepository : findEnCaja()
+loop candidatos
+ IncidenteRepository -> Haversine : metros()
+end
+IncidenteRepository --> IncidenteService : vecinos activos
+IncidenteService -> PoliticaPrioridad : calcular()
+PoliticaPrioridad --> IncidenteService : puntaje
+footer RUC 1.0.0   /   2026-12-12
+@enduml

@@ -4,6 +4,12 @@
  * Autores: Santiago Torres, Estiben Yesid, Jeishler Yepes
  */
 package co.edu.unicartagena.poo.radar.io;
+
 import java.nio.file.Path;
+
 /** Respaldo y restitución del conjunto de datos. */
-public interface Respaldos{Path crear()throws Exception;void restaurar(Path archivo)throws Exception;}
+public interface Respaldos {
+  Path crear() throws Exception;
+
+  void restaurar(Path archivo) throws Exception;
+}

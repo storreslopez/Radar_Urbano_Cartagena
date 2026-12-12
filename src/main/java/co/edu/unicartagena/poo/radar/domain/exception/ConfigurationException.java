@@ -4,5 +4,10 @@
  * Autores: Santiago Torres, Estiben Yesid, Jeishler Yepes
  */
 package co.edu.unicartagena.poo.radar.domain.exception;
+
 /** Fallo controlado de Configuration. */
-public class ConfigurationException extends AppException{public ConfigurationException(String mensaje,Throwable causa){super(mensaje,causa);}}
+public class ConfigurationException extends AppException {
+  public ConfigurationException(String mensaje, Throwable causa) {
+    super(mensaje, causa);
+  }
+}

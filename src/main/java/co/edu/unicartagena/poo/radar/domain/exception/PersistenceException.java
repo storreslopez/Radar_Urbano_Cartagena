@@ -4,5 +4,10 @@
  * Autores: Santiago Torres, Estiben Yesid, Jeishler Yepes
  */
 package co.edu.unicartagena.poo.radar.domain.exception;
+
 /** Fallo controlado de Persistence. */
-public class PersistenceException extends AppException{public PersistenceException(String mensaje,Throwable causa){super(mensaje,causa);}}
+public class PersistenceException extends AppException {
+  public PersistenceException(String mensaje, Throwable causa) {
+    super(mensaje, causa);
+  }
+}

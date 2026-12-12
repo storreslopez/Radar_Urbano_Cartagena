@@ -1,0 +1,56 @@
+' Proyecto final de Programación Orientada a Objetos, periodo 2026-2
+' Universidad de Cartagena, Programa de Ingeniería de Sistemas
+' Autores: Santiago Torres, Estiben Yesid, Jeishler Yepes
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam classBackgroundColor #EAF5F5
+skinparam classBorderColor #0B6E8A
+skinparam ArrowColor #105567
+skinparam dpi 155
+title Modelo general
+hide empty members
+class App
+class Escritorio
+class MapaPresenter
+interface MapaPort
+class MapaAdapter
+interface TaskRunner
+class IncidenteService
+class EstadisticasService
+interface IncidenteRepository
+class SqliteIncidenteRepository
+class TipoIncidenciaRegistry
+interface PoliticaPrioridad
+abstract class Incidente <<sealed>>
+class Inundacion
+class Basurero
+class DanioVial
+class Datos <<record>>
+class Coordenada <<record>>
+interface LocationProvider
+class Intercambio
+App --> Escritorio
+Escritorio --> MapaPresenter
+MapaPresenter --> MapaPort
+MapaPort <|.. MapaAdapter
+MapaPresenter --> TaskRunner
+Escritorio --> IncidenteService
+Escritorio --> EstadisticasService
+EstadisticasService --> IncidenteService
+Intercambio --> IncidenteService
+IncidenteService --> IncidenteRepository
+IncidenteRepository <|.. SqliteIncidenteRepository
+IncidenteService --> TipoIncidenciaRegistry
+TipoIncidenciaRegistry --> PoliticaPrioridad
+IncidenteService --> Incidente
+Incidente "1" *-- "1" Datos
+Datos "1" *-- "1" Coordenada
+LocationProvider ..> Coordenada
+Incidente <|-- Inundacion
+Incidente <|-- Basurero
+Incidente <|-- DanioVial
+footer RUC 1.0.0   /   2026-12-12
+@enduml

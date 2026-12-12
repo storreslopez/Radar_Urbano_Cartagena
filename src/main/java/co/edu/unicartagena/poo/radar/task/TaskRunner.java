@@ -4,6 +4,11 @@
  * Autores: Santiago Torres, Estiben Yesid, Jeishler Yepes
  */
 package co.edu.unicartagena.poo.radar.task;
-import java.util.concurrent.Callable;import java.util.function.Consumer;
+
+import java.util.concurrent.Callable;
+import java.util.function.Consumer;
+
 /** Ejecuta operaciones externas y entrega el resultado a la vista. */
-public interface TaskRunner {<T> void run(Callable<T> job, Consumer<T> done);}
+public interface TaskRunner {
+  <T> void run(Callable<T> job, Consumer<T> done);
+}
