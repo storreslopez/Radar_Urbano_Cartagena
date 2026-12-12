@@ -1,0 +1,57 @@
+# Solo se publican los archivos del proyecto y sus recursos.
+/*
+!/.gitattributes
+!/.gitignore
+!/README.md
+!/CHANGELOG.md
+!/DECISIONES.md
+!/INTEGRANTES.md
+!/THIRD_PARTY.md
+!/pom.xml
+!/src/
+!/demo/
+!/diagramas/
+!/docs/
+!/ejemplos/
+!/tools/
+
+# Entornos locales, editores y compilación
+**/.*/
+target/
+build/
+out/
+node_modules/
+__pycache__/
+*.py[cod]
+*.class
+*.jar
+*.iml
+*.swp
+*.tmp
+*.bak
+*~
+.DS_Store
+Thumbs.db
+/docs/api/
+
+# Configuración privada y datos de ejecución
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.log
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+
+# Paquetes de distribución
+*.zip
+*.mp4
+*.pptx
+*.docx
