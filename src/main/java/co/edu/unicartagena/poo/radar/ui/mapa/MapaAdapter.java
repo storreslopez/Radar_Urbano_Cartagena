@@ -37,7 +37,7 @@ private Point pos(Coordenada c){var p=convertGeoPositionToPoint(geo(c));return n
 public void refrescar(){memoria.clear();repaint();}
 public void seleccionar(long id){selected=id;repaint();}
 public void estado(Consumer<String> e){info=e;}
-public void marcar(Coordenada c){punto=c;repaint();}
+public Coordenada punto(){return punto;}public void marcar(Coordenada c){punto=c;repaint();}
 public void centrarEn(Coordenada c){setZoom(3);setCenterPosition(geo(c));}
 public void zoom(int n){setZoom(Math.clamp(getZoom()-n,0,17));actualizar();}
 public void ajustarA(List<Incidente> l){if(l.isEmpty())return;var set=new HashSet<GeoPosition>();l.forEach(i->set.add(geo(i.d().coord())));if(set.size()==1)centrarEn(l.getFirst().d().coord());else zoomToBestFit(set,.8);}
