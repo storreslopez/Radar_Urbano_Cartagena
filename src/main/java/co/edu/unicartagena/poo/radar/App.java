@@ -5,19 +5,22 @@
  */
 package co.edu.unicartagena.poo.radar;
 import static co.edu.unicartagena.poo.radar.ui.Textos.t;
-import javax.swing.*;import java.nio.file.*;import co.edu.unicartagena.poo.radar.ui.*;import co.edu.unicartagena.poo.radar.ui.theme.*;import co.edu.unicartagena.poo.radar.task.*;import co.edu.unicartagena.poo.radar.io.*;
-/** Raíz de composición de Radar Urbano Cartagena. */
-public final class App{
-private App(){}
-public static void main(String[] args)throws Exception{
-Path home=Path.of(System.getProperty("ruc.home",System.getProperty("user.home")+"/.radar-urbano-cartagena"));System.setProperty("ruc.home",home.toAbsolutePath().toString());
-Thread.setDefaultUncaughtExceptionHandler((t,e)->{org.slf4j.LoggerFactory.getLogger(App.class).error("Error inesperado",e);if(Boolean.getBoolean("ruc.smoke"))System.exit(2);SwingUtilities.invokeLater(()->JOptionPane.showMessageDialog(null,t("se_produjo_un_error_consulte_el_registro_")));});
-var cfg=new AppConfig(home);
-SwingUtilities.invokeLater(()->{
-var theme=new ThemeManager();theme.apply(Boolean.parseBoolean(cfg.get("oscuro")),cfg.num("escala"),false);
-var frame=new MainFrame(()->theme.apply(!Boolean.parseBoolean(cfg.get("oscuro")),cfg.num("escala"),true));
-var tasks=new SwingTaskRunner(frame::error,frame::busy);
-theme.listen(e->{cfg.set("oscuro",e.getNewValue());tasks.run(()->{cfg.save();return true;},ok->{});});
-frame.showPage(0);frame.setVisible(true);
-if(Boolean.getBoolean("ruc.smoke"))new Timer(2000,e->System.exit(frame.isShowing()?0:1)).start();
+
+import static co.edu.unicartagena.poo.radar.ui.Textos.t;
+import javax.swing.*;import co.edu.unicartagena.poo.radar.service.*;import co.edu.unicartagena.poo.radar.repository.sqlite.*;import co.edu.unicartagena.poo.radar.domain.rules.*;import java.nio.file.*;import co.edu.unicartagena.poo.radar.ui.*;import co.edu.unicartagena.poo.radar.ui.theme.*;import co.edu.unicartagena.poo.radar.task.*;import co.edu.unicartagena.poo.radar.io.*;
+/** Raíz de composición de Radar Urbano Cartagena. */
+public final class App{
+private App(){}
+public static void main(String[] args)throws Exception{
+Path home=Path.of(System.getProperty("ruc.home",System.getProperty("user.home")+"/.radar-urbano-cartagena"));System.setProperty("ruc.home",home.toAbsolutePath().toString());
+Thread.setDefaultUncaughtExceptionHandler((t,e)->{org.slf4j.LoggerFactory.getLogger(App.class).error("Error inesperado",e);if(Boolean.getBoolean("ruc.smoke"))System.exit(2);SwingUtilities.invokeLater(()->JOptionPane.showMessageDialog(null,t("se_produjo_un_error_consulte_el_registro_")));});
+var cfg=new AppConfig(home);
+var tipos=new TipoIncidenciaRegistry();var db=new ConnectionProvider(cfg.home.resolve("data/radar.db"));boolean nueva=!Files.exists(db.archivo());new MigrationRunner(db).iniciar();var repo=new SqliteIncidenteRepository(db,tipos);var service=new IncidenteService(repo,tipos,cfg,java.time.Clock.systemUTC());if(nueva)new Demo(service).generar();
+SwingUtilities.invokeLater(()->{
+var theme=new ThemeManager();theme.apply(Boolean.parseBoolean(cfg.get("oscuro")),cfg.num("escala"),false);
+var frame=new MainFrame(()->theme.apply(!Boolean.parseBoolean(cfg.get("oscuro")),cfg.num("escala"),true));
+var tasks=new SwingTaskRunner(frame::error,frame::busy);
+theme.listen(e->{cfg.set("oscuro",e.getNewValue());tasks.run(()->{cfg.save();return true;},ok->{});});
+tasks.run(repo::findAll,lista->frame.status.setText(lista.size()+t("_reportes_locales")));frame.showPage(0);frame.setVisible(true);
+if(Boolean.getBoolean("ruc.smoke"))new Timer(2000,e->System.exit(frame.isShowing()?0:1)).start();
 });}}
