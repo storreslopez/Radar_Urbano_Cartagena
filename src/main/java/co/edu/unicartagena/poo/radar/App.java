@@ -1,7 +1,7 @@
 /*
  * Proyecto final de Programación Orientada a Objetos, periodo 2026-2
  * Universidad de Cartagena, Programa de Ingeniería de Sistemas
- * Autores: Santiago Torres, Estiben Yesid, Jeishler Yepes
+ * Autores: Santiago Torres, Estiben Yesid
  */
 package co.edu.unicartagena.poo.radar;
 
@@ -115,7 +115,7 @@ public final class App {
                         frame,
                         new Object[] {
                           frame.getTitle() + " 1.0.0",
-                          t("santiago_torres_estiben_yesid_y_jeishler_yepe"),
+                          t("autores_del_proyecto"),
                           t("universidad_de_cartagena_poo_2026_2"),
                           t("los_datos_de_demostracion_son_ficticios_"),
                           t("n_registra_ctrl_s_guarda_ctrl_f_busca_ctrl_e_"),

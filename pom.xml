@@ -1,10 +1,10 @@
 <!-- Proyecto final de Programación Orientada a Objetos, periodo 2026-2
 Universidad de Cartagena, Programa de Ingeniería de Sistemas
-Autores: Santiago Torres, Estiben Yesid, Jeishler Yepes -->
+Autores: Santiago Torres, Estiben Yesid -->
 <project xmlns="http://maven.apache.org/POM/4.0.0">
 <modelVersion>4.0.0</modelVersion>
 <groupId>co.edu.unicartagena.poo.radar</groupId><artifactId>radar</artifactId><version>1.0.0</version>
-<developers><developer><name>Santiago Torres</name></developer><developer><name>Estiben Yesid</name></developer><developer><name>Jeishler Yepes</name></developer></developers>
+<developers><developer><name>Santiago Torres</name></developer><developer><name>Estiben Yesid</name></developer></developers>
 <properties>
 <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding><maven.compiler.release>21</maven.compiler.release>
 <flatlaf.version>3.8</flatlaf.version>

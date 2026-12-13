@@ -61,4 +61,6 @@ java "-Druc.home=ensayo" -jar target/radar.jar
 
 **Universidad de Cartagena** · Ingeniería de Sistemas · Programación Orientada a Objetos 2026-2
 
-Santiago Torres, Estiben Yesid y Jeishler Yepes
+Santiago Torres y Estiben Yesid
+
+Trabajamos con el equipo de la Universidad Andrés Bello de El Salvador. Su aporte no cubría las necesidades de la aplicación local, por lo que no lo incorporamos en la versión final.

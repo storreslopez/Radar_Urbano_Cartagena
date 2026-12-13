@@ -1,7 +1,7 @@
 /*
  * Proyecto final de Programación Orientada a Objetos, periodo 2026-2
  * Universidad de Cartagena, Programa de Ingeniería de Sistemas
- * Autores: Santiago Torres, Estiben Yesid, Jeishler Yepes
+ * Autores: Santiago Torres, Estiben Yesid
  */
 package co.edu.unicartagena.poo.radar;
 
@@ -19,7 +19,7 @@ class EncabezadosTest {
     factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
     var pom = factory.newDocumentBuilder().parse(Path.of("pom.xml").toFile());
     var equipos = pom.getElementsByTagName("developer");
-    assertEquals(3, equipos.getLength());
+    assertEquals(2, equipos.getLength());
     var nombres = new StringJoiner(", ");
     for (int i = 0; i < equipos.getLength(); i++) {
       var autor = (org.w3c.dom.Element) equipos.item(i);

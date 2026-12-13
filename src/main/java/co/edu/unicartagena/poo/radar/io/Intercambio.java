@@ -1,7 +1,7 @@
 /*
  * Proyecto final de Programación Orientada a Objetos, periodo 2026-2
  * Universidad de Cartagena, Programa de Ingeniería de Sistemas
- * Autores: Santiago Torres, Estiben Yesid, Jeishler Yepes
+ * Autores: Santiago Torres, Estiben Yesid
  */
 package co.edu.unicartagena.poo.radar.io;
 
@@ -89,7 +89,7 @@ public final class Intercambio {
 
   private void formatoJson(Writer out, List<Incidente> lista, boolean geo) throws IOException {
     var root =
-        json.createObjectNode().put("autores", "Santiago Torres, Estiben Yesid, Jeishler Yepes");
+        json.createObjectNode().put("autores", "Santiago Torres, Estiben Yesid");
     if (geo) root.put("type", "FeatureCollection");
     var elementos = root.putArray(geo ? "features" : "incidentes");
     for (var i : lista) {
