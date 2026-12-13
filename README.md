@@ -2,7 +2,7 @@
 
 **¿Qué punto de la ciudad conviene atender primero?** Radar Urbano permite registrar basureros satélite, inundaciones y daños viales, comparar su prioridad y seguir cada caso hasta su resolución.
 
-**[Abrir la guía interactiva](https://storreslopez.github.io/Radar_Urbano_Cartagena/)** · [Manual](https://storreslopez.github.io/Radar_Urbano_Cartagena/#11) · [Diagramas UML](https://storreslopez.github.io/Radar_Urbano_Cartagena/#uml) · [Guion de sustentación](https://storreslopez.github.io/Radar_Urbano_Cartagena/#13)
+**[Abrir la guía interactiva](https://storreslopez.github.io/Radar_Urbano_Cartagena/)** · [Descargar informe en Word](https://storreslopez.github.io/Radar_Urbano_Cartagena/Radar_Urbano_Cartagena.docx) · [Manual](https://storreslopez.github.io/Radar_Urbano_Cartagena/#11) · [Diagramas UML](https://storreslopez.github.io/Radar_Urbano_Cartagena/#uml) · [Guion de sustentación](https://storreslopez.github.io/Radar_Urbano_Cartagena/#13)
 
 [![Ver la demostración de Radar Urbano Cartagena en 1 minuto y 7 segundos](docs/demo.webp)](https://storreslopez.github.io/Radar_Urbano_Cartagena/#video)
 

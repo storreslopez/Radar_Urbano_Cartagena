@@ -63,3 +63,6 @@ Thumbs.db
 # Solo la demostración publicada en Pages
 !/docs/demo.mp4
 !/docs/demo.webp
+
+# Informe académico publicado en la guía
+!/docs/Radar_Urbano_Cartagena.docx
