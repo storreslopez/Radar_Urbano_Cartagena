@@ -26,8 +26,9 @@ public final class MainFrame extends JFrame {
   public MainFrame(Runnable theme) {
     super(t("radar_urbano_cartagena"));
     setDefaultCloseOperation(EXIT_ON_CLOSE);
-    setSize(1280, 800);
-    setMinimumSize(new Dimension(1024, 680));
+    var espacio = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
+    setSize(Math.min(1280, espacio.width), Math.min(800, espacio.height));
+    setMinimumSize(new Dimension(Math.min(1024, espacio.width), Math.min(680, espacio.height)));
     setLocationRelativeTo(null);
     var top = new JPanel(new MigLayout("insets 14 20, gap 12", "[]push[240!][]16[][]"));
     var title = new JLabel(getTitle(), new FlatSVGIcon("radar.svg"), 0);
@@ -50,6 +51,7 @@ public final class MainFrame extends JFrame {
         }) {
       int i = tabs.size();
       var b = new JToggleButton(n, new FlatSVGIcon("nav" + i + ".svg"));
+      b.setMnemonic("MLEAC".charAt(i));
       b.setHorizontalAlignment(2);
       b.setIconTextGap(10);
       b.putClientProperty(

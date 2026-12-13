@@ -214,6 +214,37 @@ public final class SqliteIncidenteRepository extends SqliteRepository
     return nombres("barrio");
   }
 
+  @Override
+  public Map<String, String> entidades() {
+    return operar(
+        c -> {
+          var datos = new LinkedHashMap<String, String>();
+          try (var s =
+                  stmt(
+                      c,
+                      "SELECT nombre,coalesce(entidad_sugerida,'') FROM area_responsable ORDER BY"
+                          + " nombre");
+              var r = s.executeQuery()) {
+            while (r.next()) datos.put(r.getString(1), r.getString(2));
+          }
+          return Collections.unmodifiableMap(datos);
+        });
+  }
+
+  @Override
+  public void actualizarEntidades(Map<String, String> cambios) {
+    operar(
+        c -> {
+          for (var dato : cambios.entrySet())
+            exec(
+                c,
+                "UPDATE area_responsable SET entidad_sugerida=? WHERE nombre=?",
+                dato.getValue(),
+                dato.getKey());
+          return true;
+        });
+  }
+
   public List<String> areas() {
     return nombres("area_responsable");
   }

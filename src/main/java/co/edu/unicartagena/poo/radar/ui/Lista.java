@@ -43,7 +43,13 @@ final class Lista extends JPanel {
     var acciones = new JPanel(new MigLayout("fillx,insets 0", "[][]push[][]"));
     acciones.add(titulo(t("reportes_urbanos")));
     acciones.add(total);
-    acciones.add(boton(t("ver_detalle"), this::abrir));
+    acciones.add(
+        boton(
+            t("ver_detalle"),
+            () -> {
+              var seleccion = seleccion();
+              if (!seleccion.isEmpty()) app.ventana(seleccion.getFirst());
+            }));
     acciones.add(
         principal(
             t("cambiar_estado"),

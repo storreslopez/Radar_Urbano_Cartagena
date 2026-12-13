@@ -101,7 +101,8 @@ public final class RespaldoService implements co.edu.unicartagena.poo.radar.io.R
       Path base = tmp.resolve("radar.db");
       if (!Files.isRegularFile(base)) throw new IOException("Falta la base del respaldo.");
       try (var c = DriverManager.getConnection("jdbc:sqlite:" + base)) {
-        if (SqliteRepository.valor(c, "SELECT max(version) FROM esquema_version") != 2
+        if (SqliteRepository.valor(c, "SELECT max(version) FROM esquema_version")
+                != MigrationRunner.scripts().size()
             || SqliteRepository.valor(c, "SELECT count(*) FROM sqlite_master WHERE type='trigger'")
                 != 0) throw new IOException("Versión o estructura incompatible.");
         try (var q = c.prepareStatement("PRAGMA integrity_check");

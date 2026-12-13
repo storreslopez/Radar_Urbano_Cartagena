@@ -43,6 +43,11 @@ public final class App {
     var cfg = new AppConfig(home);
 
     var tipos = new TipoIncidenciaRegistry();
+    for (var proveedor : java.util.ServiceLoader.load(ProveedorTipo.class)) {
+      var tipo = proveedor.definir();
+      tipos.registrar(tipo);
+      if (cfg.get(tipo.clave()).isBlank()) cfg.set(tipo.clave(), 30);
+    }
     var db = new ConnectionProvider(cfg.home.resolve("data/radar.db"));
     boolean nueva = !Files.exists(db.archivo());
     new MigrationRunner(db).iniciar();

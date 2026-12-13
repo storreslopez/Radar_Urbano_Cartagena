@@ -109,6 +109,14 @@ public final class Formulario extends JDialog {
     de.add(origen, "span 2");
     de.add(etiqueta(t("barrio")));
     de.add(etiqueta(t("referencia")));
+    barrio.setRenderer(
+        new DefaultListCellRenderer() {
+          public Component getListCellRendererComponent(
+              JList<?> l, Object value, int index, boolean selected, boolean focus) {
+            putClientProperty("html.disable", true);
+            return super.getListCellRendererComponent(l, value, index, selected, focus);
+          }
+        });
     barrio.setEditable(true);
     barrio.addItem("");
     barrios.forEach(barrio::addItem);
@@ -140,7 +148,8 @@ public final class Formulario extends JDialog {
     tecla(getRootPane(), "control S", this::guardar);
     tecla(getRootPane(), "ESCAPE", this::dispose);
     getRootPane().setDefaultButton(guardar);
-    setSize(1000, 715);
+    var espacio = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
+    setSize(Math.min(1000, espacio.width), Math.min(715, espacio.height));
     setLocationRelativeTo(app.f);
   }
 
@@ -153,7 +162,7 @@ public final class Formulario extends JDialog {
     origen.setText(
         fuente + "  ·  " + (metros == null ? t("precision_sin_informar") : metros + " m"));
     mini.centrarEn(c);
-    mini.marcar(c);
+    mini.ubicacion(c, fuente, metros);
   }
 
   private TipoIncidenciaRegistry.Tipo actual() {
@@ -278,6 +287,8 @@ public final class Formulario extends JDialog {
           x -> {
             dispose();
             app.cargar();
+            app.mapa.centrarEn(x.d().coord());
+            app.mapa.ubicacion(x.d().coord(), x.d().fuente(), x.d().precision());
             app.detalle(x);
           });
     } catch (ValidationException e) {

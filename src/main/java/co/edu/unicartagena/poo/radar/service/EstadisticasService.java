@@ -24,6 +24,7 @@ public record EstadisticasService(IncidenteService servicio) {
       OptionalDouble horas,
       List<GeoCluster.Zona> zonas,
       Map<String, Long> puntos,
+      Map<String, Long> reincidencias,
       Map<String, Long> tipos,
       Map<String, Long> barrios,
       Map<String, Long> meses,
@@ -36,13 +37,18 @@ public record EstadisticasService(IncidenteService servicio) {
     var activos = l.stream().filter(i -> i.d().estado().activo()).toList();
     var fin = l.stream().map(Incidente::d).filter(d -> d.resuelto() != null).toList();
     var puntos = new TreeMap<String, Long>();
+    var reincidencias = new TreeMap<String, Long>();
     for (String t : servicio.tipos().claves()) {
       var porBarrio =
           activos.stream()
               .filter(i -> i.tipo().equals(t))
               .collect(Collectors.groupingBy(i -> i.d().barrio()));
       porBarrio.forEach(
-          (b, x) -> puntos.merge(b, (long) GeoCluster.agrupar(x, cfg.num(t), 1).size(), Long::sum));
+          (b, x) -> {
+            long cantidad = GeoCluster.agrupar(x, cfg.num(t), 1).size();
+            puntos.merge(b, cantidad, Long::sum);
+            reincidencias.merge(b, x.size() - cantidad, Long::sum);
+          });
     }
     return new Informe(
         activos.size(),
@@ -53,6 +59,7 @@ public record EstadisticasService(IncidenteService servicio) {
             .average(),
         GeoCluster.agrupar(activos, cfg.num("radioZona"), (int) cfg.num("minZona")),
         puntos,
+        reincidencias,
         conteo(l, Incidente::tipo),
         conteo(l, i -> i.d().barrio()),
         conteo(l, i -> YearMonth.from(i.d().creado().atZone(zona)).toString()),

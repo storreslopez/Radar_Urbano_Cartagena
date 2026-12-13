@@ -1,0 +1,2204 @@
+{
+  "autores" : "Santiago Torres, Estiben Yesid, Jeishler Yepes",
+  "incidentes" : [ {
+    "tipo" : "BASURERO",
+    "datos" : {
+      "id" : 15,
+      "uuid" : "a6775d6c-798c-31a2-9602-8f4a0251a6ad",
+      "titulo" : "Residuos junto al andén · La Boquilla",
+      "descripcion" : "Caso ficticio de demostración 15",
+      "coord" : {
+        "lat" : 10.47678570470757,
+        "lon" : -75.49350774170648
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "La Boquilla",
+      "referencia" : "Sector de ejemplo 15",
+      "severidad" : 5,
+      "estado" : "EN_GESTION",
+      "area" : "Aseo",
+      "prioridad" : 90,
+      "foto" : "a6775d6c-798c-31a2-9602-8f4a0251a6ad.jpg",
+      "creado" : "2026-11-18T15:53:25.115526900Z",
+      "actualizado" : "2026-11-18T19:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "cerca_cuerpo_agua" : "0",
+      "tipo_residuo" : "DOMESTICO",
+      "volumen_m3" : "1.0",
+      "hay_quema" : "1"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-11-18T15:53:25.115526900Z"
+    }, {
+      "anterior" : "NUEVO",
+      "nuevo" : "VERIFICADO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-11-18T17:53:25.115526900Z"
+    }, {
+      "anterior" : "VERIFICADO",
+      "nuevo" : "EN_GESTION",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-11-18T19:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "INUNDACION",
+    "datos" : {
+      "id" : 50,
+      "uuid" : "ed143d3f-85e7-3a59-9002-b6e09ce4d7a4",
+      "titulo" : "Agua acumulada en el cruce · Getsemaní",
+      "descripcion" : "Caso ficticio de demostración 50",
+      "coord" : {
+        "lat" : 10.422085864167538,
+        "lon" : -75.54522109135276
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Getsemaní",
+      "referencia" : "Sector de ejemplo 50",
+      "severidad" : 5,
+      "estado" : "DESCARTADO",
+      "area" : "",
+      "prioridad" : 85,
+      "foto" : "",
+      "creado" : "2026-09-19T20:53:25.115526900Z",
+      "actualizado" : "2026-09-19T22:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "vias_bloqueadas" : "0",
+      "nivel_agua_cm" : "59",
+      "viviendas_afectadas" : "0",
+      "causa" : "LLUVIA"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-09-19T20:53:25.115526900Z"
+    }, {
+      "anterior" : "NUEVO",
+      "nuevo" : "DESCARTADO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-09-19T22:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "BASURERO",
+    "datos" : {
+      "id" : 20,
+      "uuid" : "9a76911d-8777-3135-bee3-fb9f55358e94",
+      "titulo" : "Residuos junto al andén · Manga",
+      "descripcion" : "Caso ficticio de demostración 20",
+      "coord" : {
+        "lat" : 10.412440200441695,
+        "lon" : -75.53909616610332
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Manga",
+      "referencia" : "Sector de ejemplo 20",
+      "severidad" : 5,
+      "estado" : "VERIFICADO",
+      "area" : "",
+      "prioridad" : 85,
+      "foto" : "",
+      "creado" : "2026-11-10T02:53:25.115526900Z",
+      "actualizado" : "2026-11-10T04:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "cerca_cuerpo_agua" : "0",
+      "tipo_residuo" : "DOMESTICO",
+      "volumen_m3" : "6.0",
+      "hay_quema" : "0"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-11-10T02:53:25.115526900Z"
+    }, {
+      "anterior" : "NUEVO",
+      "nuevo" : "VERIFICADO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-11-10T04:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "INUNDACION",
+    "datos" : {
+      "id" : 10,
+      "uuid" : "4fc495d9-77b0-397c-a62e-3284924b3088",
+      "titulo" : "Agua acumulada en el cruce · Getsemaní",
+      "descripcion" : "Caso ficticio de demostración 10",
+      "coord" : {
+        "lat" : 10.421509051267234,
+        "lon" : -75.54498965342596
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Getsemaní",
+      "referencia" : "Sector de ejemplo 10",
+      "severidad" : 5,
+      "estado" : "NUEVO",
+      "area" : "",
+      "prioridad" : 85,
+      "foto" : "",
+      "creado" : "2026-11-27T04:53:25.115526900Z",
+      "actualizado" : "2026-11-27T04:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "vias_bloqueadas" : "0",
+      "nivel_agua_cm" : "19",
+      "viviendas_afectadas" : "0",
+      "causa" : "LLUVIA"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-11-27T04:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "INUNDACION",
+    "datos" : {
+      "id" : 24,
+      "uuid" : "d4504d45-e238-3262-b909-d5ee0d212c3c",
+      "titulo" : "Agua acumulada en el cruce · Bazurto",
+      "descripcion" : "Caso ficticio de demostración 24",
+      "coord" : {
+        "lat" : 10.402917744067096,
+        "lon" : -75.5169369647418
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Bazurto",
+      "referencia" : "Sector de ejemplo 24",
+      "severidad" : 4,
+      "estado" : "EN_GESTION",
+      "area" : "Gestión del riesgo",
+      "prioridad" : 83,
+      "foto" : "d4504d45-e238-3262-b909-d5ee0d212c3c.jpg",
+      "creado" : "2026-11-03T06:53:25.115526900Z",
+      "actualizado" : "2026-11-03T10:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "vias_bloqueadas" : "0",
+      "nivel_agua_cm" : "33",
+      "viviendas_afectadas" : "0",
+      "causa" : "LLUVIA"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-11-03T06:53:25.115526900Z"
+    }, {
+      "anterior" : "NUEVO",
+      "nuevo" : "VERIFICADO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-11-03T08:53:25.115526900Z"
+    }, {
+      "anterior" : "VERIFICADO",
+      "nuevo" : "EN_GESTION",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-11-03T10:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "DANIO_VIAL",
+    "datos" : {
+      "id" : 19,
+      "uuid" : "3350cda3-ad15-373d-b190-23c5293d7b14",
+      "titulo" : "Hueco sobre la calzada · Bocagrande",
+      "descripcion" : "Caso ficticio de demostración 19",
+      "coord" : {
+        "lat" : 10.401024111568928,
+        "lon" : -75.55507335149896
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Bocagrande",
+      "referencia" : "Sector de ejemplo 19",
+      "severidad" : 4,
+      "estado" : "NUEVO",
+      "area" : "",
+      "prioridad" : 83,
+      "foto" : "",
+      "creado" : "2026-11-11T19:53:25.115526900Z",
+      "actualizado" : "2026-11-11T19:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "hay_riesgo_accidente" : "1",
+      "profundidad_cm" : "12",
+      "es_via_principal" : "1",
+      "ancho_cm" : "65"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-11-11T19:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "DANIO_VIAL",
+    "datos" : {
+      "id" : 14,
+      "uuid" : "dbb51596-95ae-3704-8c7c-881cce368772",
+      "titulo" : "Hueco sobre la calzada · Crespo",
+      "descripcion" : "Caso ficticio de demostración 14",
+      "coord" : {
+        "lat" : 10.442311900138165,
+        "lon" : -75.51311880749029
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Crespo",
+      "referencia" : "Sector de ejemplo 14",
+      "severidad" : 4,
+      "estado" : "VERIFICADO",
+      "area" : "",
+      "prioridad" : 83,
+      "foto" : "",
+      "creado" : "2026-11-20T08:53:25.115526900Z",
+      "actualizado" : "2026-11-20T10:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "hay_riesgo_accidente" : "1",
+      "profundidad_cm" : "12",
+      "es_via_principal" : "1",
+      "ancho_cm" : "65"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-11-20T08:53:25.115526900Z"
+    }, {
+      "anterior" : "NUEVO",
+      "nuevo" : "VERIFICADO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-11-20T10:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "BASURERO",
+    "datos" : {
+      "id" : 9,
+      "uuid" : "ad307dd7-c90e-3935-ba59-e7bac379c33e",
+      "titulo" : "Residuos junto al andén · Centro",
+      "descripcion" : "Caso ficticio de demostración 9",
+      "coord" : {
+        "lat" : 10.4236188707072,
+        "lon" : -75.55135947434817
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Centro",
+      "referencia" : "Sector de ejemplo 9",
+      "severidad" : 4,
+      "estado" : "EN_GESTION",
+      "area" : "Aseo",
+      "prioridad" : 82,
+      "foto" : "ad307dd7-c90e-3935-ba59-e7bac379c33e.jpg",
+      "creado" : "2026-11-28T21:53:25.115526900Z",
+      "actualizado" : "2026-11-29T01:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "cerca_cuerpo_agua" : "0",
+      "tipo_residuo" : "DOMESTICO",
+      "volumen_m3" : "2.0",
+      "hay_quema" : "1"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-11-28T21:53:25.115526900Z"
+    }, {
+      "anterior" : "NUEVO",
+      "nuevo" : "VERIFICADO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-11-28T23:53:25.115526900Z"
+    }, {
+      "anterior" : "VERIFICADO",
+      "nuevo" : "EN_GESTION",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-11-29T01:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "INUNDACION",
+    "datos" : {
+      "id" : 5,
+      "uuid" : "a78ba4ef-2a24-3e40-9a26-25970acafccf",
+      "titulo" : "Agua acumulada en el cruce · Pie de la Popa",
+      "descripcion" : "Caso ficticio de demostración 5",
+      "coord" : {
+        "lat" : 10.416620014511622,
+        "lon" : -75.52614821177134
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Pie de la Popa",
+      "referencia" : "Sector de ejemplo 5",
+      "severidad" : 5,
+      "estado" : "VERIFICADO",
+      "area" : "",
+      "prioridad" : 77,
+      "foto" : "",
+      "creado" : "2026-12-05T17:53:25.115526900Z",
+      "actualizado" : "2026-12-05T19:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "vias_bloqueadas" : "0",
+      "nivel_agua_cm" : "14",
+      "viviendas_afectadas" : "0",
+      "causa" : "LLUVIA"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-12-05T17:53:25.115526900Z"
+    }, {
+      "anterior" : "NUEVO",
+      "nuevo" : "VERIFICADO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-12-05T19:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "BASURERO",
+    "datos" : {
+      "id" : 23,
+      "uuid" : "44dc7296-93c1-36a7-80ef-a80a0a09c63f",
+      "titulo" : "Residuos junto al andén · La Boquilla",
+      "descripcion" : "Caso ficticio de demostración 23",
+      "coord" : {
+        "lat" : 10.476634685673519,
+        "lon" : -75.49350033134752
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "La Boquilla",
+      "referencia" : "Sector de ejemplo 23",
+      "severidad" : 3,
+      "estado" : "VERIFICADO",
+      "area" : "",
+      "prioridad" : 71,
+      "foto" : "",
+      "creado" : "2026-11-04T23:53:25.115526900Z",
+      "actualizado" : "2026-11-05T01:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "cerca_cuerpo_agua" : "0",
+      "tipo_residuo" : "DOMESTICO",
+      "volumen_m3" : "2.0",
+      "hay_quema" : "1"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-11-04T23:53:25.115526900Z"
+    }, {
+      "anterior" : "NUEVO",
+      "nuevo" : "VERIFICADO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-11-05T01:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "DANIO_VIAL",
+    "datos" : {
+      "id" : 45,
+      "uuid" : "f2764cb7-654e-3f7e-a2fd-476d664c738d",
+      "titulo" : "Hueco sobre la calzada · Pie de la Popa",
+      "descripcion" : "Caso ficticio de demostración 45",
+      "coord" : {
+        "lat" : 10.416306092002879,
+        "lon" : -75.5246977518366
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Pie de la Popa",
+      "referencia" : "Sector de ejemplo 45",
+      "severidad" : 5,
+      "estado" : "DESCARTADO",
+      "area" : "",
+      "prioridad" : 70,
+      "foto" : "f2764cb7-654e-3f7e-a2fd-476d664c738d.jpg",
+      "creado" : "2026-09-28T09:53:25.115526900Z",
+      "actualizado" : "2026-09-28T11:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "hay_riesgo_accidente" : "1",
+      "profundidad_cm" : "12",
+      "es_via_principal" : "1",
+      "ancho_cm" : "65"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-09-28T09:53:25.115526900Z"
+    }, {
+      "anterior" : "NUEVO",
+      "nuevo" : "DESCARTADO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-09-28T11:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "INUNDACION",
+    "datos" : {
+      "id" : 35,
+      "uuid" : "6da03881-288d-38dd-98e5-58c011df04de",
+      "titulo" : "Agua acumulada en el cruce · Bocagrande",
+      "descripcion" : "Caso ficticio de demostración 35",
+      "coord" : {
+        "lat" : 10.40006441138224,
+        "lon" : -75.55615542523743
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Bocagrande",
+      "referencia" : "Sector de ejemplo 35",
+      "severidad" : 5,
+      "estado" : "DESCARTADO",
+      "area" : "",
+      "prioridad" : 70,
+      "foto" : "",
+      "creado" : "2026-10-15T11:53:25.115526900Z",
+      "actualizado" : "2026-10-15T13:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "vias_bloqueadas" : "0",
+      "nivel_agua_cm" : "44",
+      "viviendas_afectadas" : "0",
+      "causa" : "LLUVIA"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-10-15T11:53:25.115526900Z"
+    }, {
+      "anterior" : "NUEVO",
+      "nuevo" : "DESCARTADO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-10-15T13:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "DANIO_VIAL",
+    "datos" : {
+      "id" : 30,
+      "uuid" : "3c27fce1-139c-3fb7-b38c-8f64165ad79f",
+      "titulo" : "Hueco sobre la calzada · Crespo",
+      "descripcion" : "Caso ficticio de demostración 30",
+      "coord" : {
+        "lat" : 10.440999843946862,
+        "lon" : -75.51166505186359
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Crespo",
+      "referencia" : "Sector de ejemplo 30",
+      "severidad" : 5,
+      "estado" : "DESCARTADO",
+      "area" : "",
+      "prioridad" : 70,
+      "foto" : "3c27fce1-139c-3fb7-b38c-8f64165ad79f.jpg",
+      "creado" : "2026-10-24T00:53:25.115526900Z",
+      "actualizado" : "2026-10-24T02:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "hay_riesgo_accidente" : "1",
+      "profundidad_cm" : "12",
+      "es_via_principal" : "1",
+      "ancho_cm" : "65"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-10-24T00:53:25.115526900Z"
+    }, {
+      "anterior" : "NUEVO",
+      "nuevo" : "DESCARTADO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-10-24T02:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "BASURERO",
+    "datos" : {
+      "id" : 25,
+      "uuid" : "a9e2822b-553b-3094-a983-800bf34fbea1",
+      "titulo" : "Residuos junto al andén · Centro",
+      "descripcion" : "Caso ficticio de demostración 25",
+      "coord" : {
+        "lat" : 10.424872643630033,
+        "lon" : -75.55212007037196
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Centro",
+      "referencia" : "Sector de ejemplo 25",
+      "severidad" : 5,
+      "estado" : "DESCARTADO",
+      "area" : "",
+      "prioridad" : 70,
+      "foto" : "",
+      "creado" : "2026-11-01T13:53:25.115526900Z",
+      "actualizado" : "2026-11-01T15:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "cerca_cuerpo_agua" : "0",
+      "tipo_residuo" : "DOMESTICO",
+      "volumen_m3" : "4.0",
+      "hay_quema" : "1"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-11-01T13:53:25.115526900Z"
+    }, {
+      "anterior" : "NUEVO",
+      "nuevo" : "DESCARTADO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-11-01T15:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "BASURERO",
+    "datos" : {
+      "id" : 4,
+      "uuid" : "43a39ff9-fe4f-350a-be8e-6d9c59771614",
+      "titulo" : "Residuos junto al andén · Manga",
+      "descripcion" : "Caso ficticio de demostración 4",
+      "coord" : {
+        "lat" : 10.412582507746137,
+        "lon" : -75.53897965826869
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Manga",
+      "referencia" : "Sector de ejemplo 4",
+      "severidad" : 4,
+      "estado" : "NUEVO",
+      "area" : "",
+      "prioridad" : 63,
+      "foto" : "",
+      "creado" : "2026-12-07T10:53:25.115526900Z",
+      "actualizado" : "2026-12-07T10:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "cerca_cuerpo_agua" : "0",
+      "tipo_residuo" : "DOMESTICO",
+      "volumen_m3" : "4.0",
+      "hay_quema" : "0"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-12-07T10:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "DANIO_VIAL",
+    "datos" : {
+      "id" : 48,
+      "uuid" : "74172328-c0a5-3b9e-a811-d53a4904c56d",
+      "titulo" : "Hueco sobre la calzada · Bazurto",
+      "descripcion" : "Caso ficticio de demostración 48",
+      "coord" : {
+        "lat" : 10.403204324075517,
+        "lon" : -75.51814115989242
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Bazurto",
+      "referencia" : "Sector de ejemplo 48",
+      "severidad" : 3,
+      "estado" : "EN_GESTION",
+      "area" : "Obras e infraestructura",
+      "prioridad" : 61,
+      "foto" : "74172328-c0a5-3b9e-a811-d53a4904c56d.jpg",
+      "creado" : "2026-09-23T06:53:25.115526900Z",
+      "actualizado" : "2026-09-23T10:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "hay_riesgo_accidente" : "1",
+      "profundidad_cm" : "12",
+      "es_via_principal" : "1",
+      "ancho_cm" : "65"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-09-23T06:53:25.115526900Z"
+    }, {
+      "anterior" : "NUEVO",
+      "nuevo" : "VERIFICADO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-09-23T08:53:25.115526900Z"
+    }, {
+      "anterior" : "VERIFICADO",
+      "nuevo" : "EN_GESTION",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-09-23T10:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "BASURERO",
+    "datos" : {
+      "id" : 43,
+      "uuid" : "140b431e-b1c7-3592-bc4e-ef2155a12b51",
+      "titulo" : "Residuos junto al andén · Bocagrande",
+      "descripcion" : "Caso ficticio de demostración 43",
+      "coord" : {
+        "lat" : 10.400193771955488,
+        "lon" : -75.55524576802578
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Bocagrande",
+      "referencia" : "Sector de ejemplo 43",
+      "severidad" : 3,
+      "estado" : "EN_GESTION",
+      "area" : "Aseo",
+      "prioridad" : 61,
+      "foto" : "",
+      "creado" : "2026-10-01T19:53:25.115526900Z",
+      "actualizado" : "2026-10-01T23:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "cerca_cuerpo_agua" : "0",
+      "tipo_residuo" : "DOMESTICO",
+      "volumen_m3" : "1.0",
+      "hay_quema" : "1"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-10-01T19:53:25.115526900Z"
+    }, {
+      "anterior" : "NUEVO",
+      "nuevo" : "VERIFICADO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-10-01T21:53:25.115526900Z"
+    }, {
+      "anterior" : "VERIFICADO",
+      "nuevo" : "EN_GESTION",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-10-01T23:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "INUNDACION",
+    "datos" : {
+      "id" : 38,
+      "uuid" : "f1abf750-3378-3a30-b7a3-c17ada816018",
+      "titulo" : "Agua acumulada en el cruce · Crespo",
+      "descripcion" : "Caso ficticio de demostración 38",
+      "coord" : {
+        "lat" : 10.441209741717847,
+        "lon" : -75.51148898382942
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Crespo",
+      "referencia" : "Sector de ejemplo 38",
+      "severidad" : 3,
+      "estado" : "EN_GESTION",
+      "area" : "Gestión del riesgo",
+      "prioridad" : 61,
+      "foto" : "",
+      "creado" : "2026-10-10T08:53:25.115526900Z",
+      "actualizado" : "2026-10-10T12:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "vias_bloqueadas" : "0",
+      "nivel_agua_cm" : "47",
+      "viviendas_afectadas" : "0",
+      "causa" : "LLUVIA"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-10-10T08:53:25.115526900Z"
+    }, {
+      "anterior" : "NUEVO",
+      "nuevo" : "VERIFICADO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-10-10T10:53:25.115526900Z"
+    }, {
+      "anterior" : "VERIFICADO",
+      "nuevo" : "EN_GESTION",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-10-10T12:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "DANIO_VIAL",
+    "datos" : {
+      "id" : 33,
+      "uuid" : "1c5b443e-8e47-361a-b96a-0f8b11f418e4",
+      "titulo" : "Hueco sobre la calzada · Centro",
+      "descripcion" : "Caso ficticio de demostración 33",
+      "coord" : {
+        "lat" : 10.42391726531054,
+        "lon" : -75.5512823126836
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Centro",
+      "referencia" : "Sector de ejemplo 33",
+      "severidad" : 3,
+      "estado" : "EN_GESTION",
+      "area" : "Obras e infraestructura",
+      "prioridad" : 61,
+      "foto" : "1c5b443e-8e47-361a-b96a-0f8b11f418e4.jpg",
+      "creado" : "2026-10-18T21:53:25.115526900Z",
+      "actualizado" : "2026-10-19T01:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "hay_riesgo_accidente" : "1",
+      "profundidad_cm" : "12",
+      "es_via_principal" : "1",
+      "ancho_cm" : "65"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-10-18T21:53:25.115526900Z"
+    }, {
+      "anterior" : "NUEVO",
+      "nuevo" : "VERIFICADO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-10-18T23:53:25.115526900Z"
+    }, {
+      "anterior" : "VERIFICADO",
+      "nuevo" : "EN_GESTION",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-10-19T01:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "INUNDACION",
+    "datos" : {
+      "id" : 18,
+      "uuid" : "d68af6a7-6a8f-3d38-8199-6f5160cbbd75",
+      "titulo" : "Agua acumulada en el cruce · Getsemaní",
+      "descripcion" : "Caso ficticio de demostración 18",
+      "coord" : {
+        "lat" : 10.421426708798572,
+        "lon" : -75.54511100706043
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Getsemaní",
+      "referencia" : "Sector de ejemplo 18",
+      "severidad" : 3,
+      "estado" : "EN_GESTION",
+      "area" : "Gestión del riesgo",
+      "prioridad" : 61,
+      "foto" : "d68af6a7-6a8f-3d38-8199-6f5160cbbd75.jpg",
+      "creado" : "2026-11-13T12:53:25.115526900Z",
+      "actualizado" : "2026-11-13T16:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "vias_bloqueadas" : "0",
+      "nivel_agua_cm" : "27",
+      "viviendas_afectadas" : "0",
+      "causa" : "LLUVIA"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-11-13T12:53:25.115526900Z"
+    }, {
+      "anterior" : "NUEVO",
+      "nuevo" : "VERIFICADO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-11-13T14:53:25.115526900Z"
+    }, {
+      "anterior" : "VERIFICADO",
+      "nuevo" : "EN_GESTION",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-11-13T16:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "INUNDACION",
+    "datos" : {
+      "id" : 13,
+      "uuid" : "c58317d9-a6f7-3e1d-acc2-cbdff6f9bfb4",
+      "titulo" : "Agua acumulada en el cruce · Pie de la Popa",
+      "descripcion" : "Caso ficticio de demostración 13",
+      "coord" : {
+        "lat" : 10.416791990896591,
+        "lon" : -75.52608795209392
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Pie de la Popa",
+      "referencia" : "Sector de ejemplo 13",
+      "severidad" : 3,
+      "estado" : "NUEVO",
+      "area" : "",
+      "prioridad" : 61,
+      "foto" : "",
+      "creado" : "2026-11-22T01:53:25.115526900Z",
+      "actualizado" : "2026-11-22T01:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "vias_bloqueadas" : "0",
+      "nivel_agua_cm" : "22",
+      "viviendas_afectadas" : "0",
+      "causa" : "LLUVIA"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-11-22T01:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "BASURERO",
+    "datos" : {
+      "id" : 40,
+      "uuid" : "0cb7b283-7453-3f3c-88a1-9a5cbc5e6519",
+      "titulo" : "Residuos junto al andén · Bazurto",
+      "descripcion" : "Caso ficticio de demostración 40",
+      "coord" : {
+        "lat" : 10.40227710168326,
+        "lon" : -75.51782976635229
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Bazurto",
+      "referencia" : "Sector de ejemplo 40",
+      "severidad" : 5,
+      "estado" : "DESCARTADO",
+      "area" : "",
+      "prioridad" : 60,
+      "foto" : "",
+      "creado" : "2026-10-06T22:53:25.115526900Z",
+      "actualizado" : "2026-10-07T00:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "cerca_cuerpo_agua" : "0",
+      "tipo_residuo" : "DOMESTICO",
+      "volumen_m3" : "5.0",
+      "hay_quema" : "0"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-10-06T22:53:25.115526900Z"
+    }, {
+      "anterior" : "NUEVO",
+      "nuevo" : "DESCARTADO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-10-07T00:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "DANIO_VIAL",
+    "datos" : {
+      "id" : 22,
+      "uuid" : "2e8fe73e-0e70-374e-901b-102c6ae8fca4",
+      "titulo" : "Hueco sobre la calzada · Crespo",
+      "descripcion" : "Caso ficticio de demostración 22",
+      "coord" : {
+        "lat" : 10.442371547074186,
+        "lon" : -75.51293040719011
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Crespo",
+      "referencia" : "Sector de ejemplo 22",
+      "severidad" : 2,
+      "estado" : "NUEVO",
+      "area" : "",
+      "prioridad" : 59,
+      "foto" : "",
+      "creado" : "2026-11-06T16:53:25.115526900Z",
+      "actualizado" : "2026-11-06T16:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "hay_riesgo_accidente" : "1",
+      "profundidad_cm" : "12",
+      "es_via_principal" : "1",
+      "ancho_cm" : "65"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-11-06T16:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "BASURERO",
+    "datos" : {
+      "id" : 17,
+      "uuid" : "bd751761-df62-3713-811f-569eb8719e51",
+      "titulo" : "Residuos junto al andén · Centro",
+      "descripcion" : "Caso ficticio de demostración 17",
+      "coord" : {
+        "lat" : 10.423591454037217,
+        "lon" : -75.5513016372857
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Centro",
+      "referencia" : "Sector de ejemplo 17",
+      "severidad" : 2,
+      "estado" : "VERIFICADO",
+      "area" : "",
+      "prioridad" : 59,
+      "foto" : "",
+      "creado" : "2026-11-15T05:53:25.115526900Z",
+      "actualizado" : "2026-11-15T07:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "cerca_cuerpo_agua" : "0",
+      "tipo_residuo" : "DOMESTICO",
+      "volumen_m3" : "3.0",
+      "hay_quema" : "1"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-11-15T05:53:25.115526900Z"
+    }, {
+      "anterior" : "NUEVO",
+      "nuevo" : "VERIFICADO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-11-15T07:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "DANIO_VIAL",
+    "datos" : {
+      "id" : 3,
+      "uuid" : "6ca6f240-8fc2-3c1b-adfd-f1491d0f9ef3",
+      "titulo" : "Hueco sobre la calzada · Bocagrande",
+      "descripcion" : "Caso ficticio de demostración 3",
+      "coord" : {
+        "lat" : 10.401082000046985,
+        "lon" : -75.55508440895748
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Bocagrande",
+      "referencia" : "Sector de ejemplo 3",
+      "severidad" : 3,
+      "estado" : "EN_GESTION",
+      "area" : "Obras e infraestructura",
+      "prioridad" : 59,
+      "foto" : "6ca6f240-8fc2-3c1b-adfd-f1491d0f9ef3.jpg",
+      "creado" : "2026-12-09T03:53:25.115526900Z",
+      "actualizado" : "2026-12-09T07:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "hay_riesgo_accidente" : "1",
+      "profundidad_cm" : "12",
+      "es_via_principal" : "1",
+      "ancho_cm" : "65"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-12-09T03:53:25.115526900Z"
+    }, {
+      "anterior" : "NUEVO",
+      "nuevo" : "VERIFICADO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-12-09T05:53:25.115526900Z"
+    }, {
+      "anterior" : "VERIFICADO",
+      "nuevo" : "EN_GESTION",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-12-09T07:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "BASURERO",
+    "datos" : {
+      "id" : 49,
+      "uuid" : "223ee44d-5a1a-3469-81f0-b50d8f2ed4c3",
+      "titulo" : "Residuos junto al andén · Centro",
+      "descripcion" : "Caso ficticio de demostración 49",
+      "coord" : {
+        "lat" : 10.4249790422886,
+        "lon" : -75.55239056897528
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Centro",
+      "referencia" : "Sector de ejemplo 49",
+      "severidad" : 4,
+      "estado" : "RESUELTO",
+      "area" : "Aseo",
+      "prioridad" : 58,
+      "foto" : "",
+      "creado" : "2026-09-21T13:53:25.115526900Z",
+      "actualizado" : "2026-09-21T19:53:25.115526900Z",
+      "resuelto" : "2026-09-21T19:53:25.115526900Z",
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "cerca_cuerpo_agua" : "0",
+      "tipo_residuo" : "DOMESTICO",
+      "volumen_m3" : "7.0",
+      "hay_quema" : "1"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-09-21T13:53:25.115526900Z"
+    }, {
+      "anterior" : "NUEVO",
+      "nuevo" : "VERIFICADO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-09-21T15:53:25.115526900Z"
+    }, {
+      "anterior" : "VERIFICADO",
+      "nuevo" : "EN_GESTION",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-09-21T17:53:25.115526900Z"
+    }, {
+      "anterior" : "EN_GESTION",
+      "nuevo" : "RESUELTO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-09-21T19:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "INUNDACION",
+    "datos" : {
+      "id" : 44,
+      "uuid" : "275a77dd-0c85-3e64-96e2-2d5ec2529a7f",
+      "titulo" : "Agua acumulada en el cruce · Manga",
+      "descripcion" : "Caso ficticio de demostración 44",
+      "coord" : {
+        "lat" : 10.41238056414977,
+        "lon" : -75.53992752376666
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Manga",
+      "referencia" : "Sector de ejemplo 44",
+      "severidad" : 4,
+      "estado" : "RESUELTO",
+      "area" : "Gestión del riesgo",
+      "prioridad" : 58,
+      "foto" : "",
+      "creado" : "2026-09-30T02:53:25.115526900Z",
+      "actualizado" : "2026-09-30T08:53:25.115526900Z",
+      "resuelto" : "2026-09-30T08:53:25.115526900Z",
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "vias_bloqueadas" : "0",
+      "nivel_agua_cm" : "53",
+      "viviendas_afectadas" : "0",
+      "causa" : "LLUVIA"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-09-30T02:53:25.115526900Z"
+    }, {
+      "anterior" : "NUEVO",
+      "nuevo" : "VERIFICADO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-09-30T04:53:25.115526900Z"
+    }, {
+      "anterior" : "VERIFICADO",
+      "nuevo" : "EN_GESTION",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-09-30T06:53:25.115526900Z"
+    }, {
+      "anterior" : "EN_GESTION",
+      "nuevo" : "RESUELTO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-09-30T08:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "DANIO_VIAL",
+    "datos" : {
+      "id" : 39,
+      "uuid" : "0336fddf-b184-34e2-b854-7e45ebd1a82f",
+      "titulo" : "Hueco sobre la calzada · La Boquilla",
+      "descripcion" : "Caso ficticio de demostración 39",
+      "coord" : {
+        "lat" : 10.476284011328092,
+        "lon" : -75.49480776556923
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "La Boquilla",
+      "referencia" : "Sector de ejemplo 39",
+      "severidad" : 4,
+      "estado" : "RESUELTO",
+      "area" : "Obras e infraestructura",
+      "prioridad" : 58,
+      "foto" : "0336fddf-b184-34e2-b854-7e45ebd1a82f.jpg",
+      "creado" : "2026-10-08T15:53:25.115526900Z",
+      "actualizado" : "2026-10-08T21:53:25.115526900Z",
+      "resuelto" : "2026-10-08T21:53:25.115526900Z",
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "hay_riesgo_accidente" : "1",
+      "profundidad_cm" : "12",
+      "es_via_principal" : "1",
+      "ancho_cm" : "65"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-10-08T15:53:25.115526900Z"
+    }, {
+      "anterior" : "NUEVO",
+      "nuevo" : "VERIFICADO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-10-08T17:53:25.115526900Z"
+    }, {
+      "anterior" : "VERIFICADO",
+      "nuevo" : "EN_GESTION",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-10-08T19:53:25.115526900Z"
+    }, {
+      "anterior" : "EN_GESTION",
+      "nuevo" : "RESUELTO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-10-08T21:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "INUNDACION",
+    "datos" : {
+      "id" : 29,
+      "uuid" : "79543ea4-cea3-3f71-b7ef-0b6bcb847551",
+      "titulo" : "Agua acumulada en el cruce · Pie de la Popa",
+      "descripcion" : "Caso ficticio de demostración 29",
+      "coord" : {
+        "lat" : 10.417084527678032,
+        "lon" : -75.52521653938281
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Pie de la Popa",
+      "referencia" : "Sector de ejemplo 29",
+      "severidad" : 4,
+      "estado" : "RESUELTO",
+      "area" : "Gestión del riesgo",
+      "prioridad" : 58,
+      "foto" : "",
+      "creado" : "2026-10-25T17:53:25.115526900Z",
+      "actualizado" : "2026-10-25T23:53:25.115526900Z",
+      "resuelto" : "2026-10-25T23:53:25.115526900Z",
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "vias_bloqueadas" : "0",
+      "nivel_agua_cm" : "38",
+      "viviendas_afectadas" : "0",
+      "causa" : "LLUVIA"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-10-25T17:53:25.115526900Z"
+    }, {
+      "anterior" : "NUEVO",
+      "nuevo" : "VERIFICADO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-10-25T19:53:25.115526900Z"
+    }, {
+      "anterior" : "VERIFICADO",
+      "nuevo" : "EN_GESTION",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-10-25T21:53:25.115526900Z"
+    }, {
+      "anterior" : "EN_GESTION",
+      "nuevo" : "RESUELTO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-10-25T23:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "INUNDACION",
+    "datos" : {
+      "id" : 8,
+      "uuid" : "d355664d-e969-382e-b0e5-08805c62a510",
+      "titulo" : "Agua acumulada en el cruce · Bazurto",
+      "descripcion" : "Caso ficticio de demostración 8",
+      "coord" : {
+        "lat" : 10.402965876220488,
+        "lon" : -75.51694000768131
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Bazurto",
+      "referencia" : "Sector de ejemplo 8",
+      "severidad" : 3,
+      "estado" : "VERIFICADO",
+      "area" : "",
+      "prioridad" : 58,
+      "foto" : "",
+      "creado" : "2026-11-30T14:53:25.115526900Z",
+      "actualizado" : "2026-11-30T16:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "vias_bloqueadas" : "0",
+      "nivel_agua_cm" : "17",
+      "viviendas_afectadas" : "0",
+      "causa" : "LLUVIA"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-11-30T14:53:25.115526900Z"
+    }, {
+      "anterior" : "NUEVO",
+      "nuevo" : "VERIFICADO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-11-30T16:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "BASURERO",
+    "datos" : {
+      "id" : 28,
+      "uuid" : "9c1a492d-d519-3aa4-b218-6a1fa37f5163",
+      "titulo" : "Residuos junto al andén · Manga",
+      "descripcion" : "Caso ficticio de demostración 28",
+      "coord" : {
+        "lat" : 10.411671556738188,
+        "lon" : -75.53760706649332
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Manga",
+      "referencia" : "Sector de ejemplo 28",
+      "severidad" : 3,
+      "estado" : "EN_GESTION",
+      "area" : "Aseo",
+      "prioridad" : 51,
+      "foto" : "",
+      "creado" : "2026-10-27T10:53:25.115526900Z",
+      "actualizado" : "2026-10-27T14:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "cerca_cuerpo_agua" : "0",
+      "tipo_residuo" : "DOMESTICO",
+      "volumen_m3" : "7.0",
+      "hay_quema" : "0"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-10-27T10:53:25.115526900Z"
+    }, {
+      "anterior" : "NUEVO",
+      "nuevo" : "VERIFICADO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-10-27T12:53:25.115526900Z"
+    }, {
+      "anterior" : "VERIFICADO",
+      "nuevo" : "EN_GESTION",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-10-27T14:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "INUNDACION",
+    "datos" : {
+      "id" : 47,
+      "uuid" : "c6da49e8-f08b-3f4b-b71f-76403090a0e0",
+      "titulo" : "Agua acumulada en el cruce · La Boquilla",
+      "descripcion" : "Caso ficticio de demostración 47",
+      "coord" : {
+        "lat" : 10.475731416661208,
+        "lon" : -75.49500629356687
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "La Boquilla",
+      "referencia" : "Sector de ejemplo 47",
+      "severidad" : 2,
+      "estado" : "VERIFICADO",
+      "area" : "",
+      "prioridad" : 49,
+      "foto" : "",
+      "creado" : "2026-09-24T23:53:25.115526900Z",
+      "actualizado" : "2026-09-25T01:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "vias_bloqueadas" : "0",
+      "nivel_agua_cm" : "56",
+      "viviendas_afectadas" : "0",
+      "causa" : "LLUVIA"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-09-24T23:53:25.115526900Z"
+    }, {
+      "anterior" : "NUEVO",
+      "nuevo" : "VERIFICADO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-09-25T01:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "DANIO_VIAL",
+    "datos" : {
+      "id" : 42,
+      "uuid" : "2bb5c618-3889-358e-a4f7-c9c0bf9fde42",
+      "titulo" : "Hueco sobre la calzada · Getsemaní",
+      "descripcion" : "Caso ficticio de demostración 42",
+      "coord" : {
+        "lat" : 10.4216400255479,
+        "lon" : -75.54592995920038
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Getsemaní",
+      "referencia" : "Sector de ejemplo 42",
+      "severidad" : 2,
+      "estado" : "VERIFICADO",
+      "area" : "",
+      "prioridad" : 49,
+      "foto" : "2bb5c618-3889-358e-a4f7-c9c0bf9fde42.jpg",
+      "creado" : "2026-10-03T12:53:25.115526900Z",
+      "actualizado" : "2026-10-03T14:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "hay_riesgo_accidente" : "1",
+      "profundidad_cm" : "12",
+      "es_via_principal" : "1",
+      "ancho_cm" : "65"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-10-03T12:53:25.115526900Z"
+    }, {
+      "anterior" : "NUEVO",
+      "nuevo" : "VERIFICADO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-10-03T14:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "BASURERO",
+    "datos" : {
+      "id" : 37,
+      "uuid" : "fa94276e-a316-3091-ad45-e4d73a365097",
+      "titulo" : "Residuos junto al andén · Pie de la Popa",
+      "descripcion" : "Caso ficticio de demostración 37",
+      "coord" : {
+        "lat" : 10.418059708447867,
+        "lon" : -75.52773315734218
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Pie de la Popa",
+      "referencia" : "Sector de ejemplo 37",
+      "severidad" : 2,
+      "estado" : "VERIFICADO",
+      "area" : "",
+      "prioridad" : 49,
+      "foto" : "",
+      "creado" : "2026-10-12T01:53:25.115526900Z",
+      "actualizado" : "2026-10-12T03:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "cerca_cuerpo_agua" : "0",
+      "tipo_residuo" : "DOMESTICO",
+      "volumen_m3" : "2.0",
+      "hay_quema" : "1"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-10-12T01:53:25.115526900Z"
+    }, {
+      "anterior" : "NUEVO",
+      "nuevo" : "VERIFICADO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-10-12T03:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "INUNDACION",
+    "datos" : {
+      "id" : 32,
+      "uuid" : "06895091-2ba2-3705-bb33-71e4e2157dbd",
+      "titulo" : "Agua acumulada en el cruce · Bazurto",
+      "descripcion" : "Caso ficticio de demostración 32",
+      "coord" : {
+        "lat" : 10.403981817830946,
+        "lon" : -75.51548046204205
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Bazurto",
+      "referencia" : "Sector de ejemplo 32",
+      "severidad" : 2,
+      "estado" : "VERIFICADO",
+      "area" : "",
+      "prioridad" : 49,
+      "foto" : "",
+      "creado" : "2026-10-20T14:53:25.115526900Z",
+      "actualizado" : "2026-10-20T16:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "vias_bloqueadas" : "0",
+      "nivel_agua_cm" : "41",
+      "viviendas_afectadas" : "0",
+      "causa" : "LLUVIA"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-10-20T14:53:25.115526900Z"
+    }, {
+      "anterior" : "NUEVO",
+      "nuevo" : "VERIFICADO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-10-20T16:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "DANIO_VIAL",
+    "datos" : {
+      "id" : 27,
+      "uuid" : "7991d31c-1a9c-309b-86e5-3821c173c1ea",
+      "titulo" : "Hueco sobre la calzada · Bocagrande",
+      "descripcion" : "Caso ficticio de demostración 27",
+      "coord" : {
+        "lat" : 10.402137415971113,
+        "lon" : -75.55351408951081
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Bocagrande",
+      "referencia" : "Sector de ejemplo 27",
+      "severidad" : 2,
+      "estado" : "VERIFICADO",
+      "area" : "",
+      "prioridad" : 49,
+      "foto" : "7991d31c-1a9c-309b-86e5-3821c173c1ea.jpg",
+      "creado" : "2026-10-29T03:53:25.115526900Z",
+      "actualizado" : "2026-10-29T05:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "hay_riesgo_accidente" : "1",
+      "profundidad_cm" : "12",
+      "es_via_principal" : "1",
+      "ancho_cm" : "65"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-10-29T03:53:25.115526900Z"
+    }, {
+      "anterior" : "NUEVO",
+      "nuevo" : "VERIFICADO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-10-29T05:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "BASURERO",
+    "datos" : {
+      "id" : 12,
+      "uuid" : "3078e720-d0a5-31f1-b7cc-d8844d05cb8e",
+      "titulo" : "Residuos junto al andén · Manga",
+      "descripcion" : "Caso ficticio de demostración 12",
+      "coord" : {
+        "lat" : 10.41244266322828,
+        "lon" : -75.5390307290848
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Manga",
+      "referencia" : "Sector de ejemplo 12",
+      "severidad" : 2,
+      "estado" : "EN_GESTION",
+      "area" : "Aseo",
+      "prioridad" : 49,
+      "foto" : "3078e720-d0a5-31f1-b7cc-d8844d05cb8e.jpg",
+      "creado" : "2026-11-23T18:53:25.115526900Z",
+      "actualizado" : "2026-11-23T22:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "cerca_cuerpo_agua" : "0",
+      "tipo_residuo" : "DOMESTICO",
+      "volumen_m3" : "5.0",
+      "hay_quema" : "0"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-11-23T18:53:25.115526900Z"
+    }, {
+      "anterior" : "NUEVO",
+      "nuevo" : "VERIFICADO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-11-23T20:53:25.115526900Z"
+    }, {
+      "anterior" : "VERIFICADO",
+      "nuevo" : "EN_GESTION",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-11-23T22:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "BASURERO",
+    "datos" : {
+      "id" : 7,
+      "uuid" : "1d664d3f-9ddf-320e-92da-4304f2c20f0d",
+      "titulo" : "Residuos junto al andén · La Boquilla",
+      "descripcion" : "Caso ficticio de demostración 7",
+      "coord" : {
+        "lat" : 10.47659335619263,
+        "lon" : -75.49371685923231
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "La Boquilla",
+      "referencia" : "Sector de ejemplo 7",
+      "severidad" : 2,
+      "estado" : "NUEVO",
+      "area" : "",
+      "prioridad" : 49,
+      "foto" : "",
+      "creado" : "2026-12-02T07:53:25.115526900Z",
+      "actualizado" : "2026-12-02T07:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "cerca_cuerpo_agua" : "0",
+      "tipo_residuo" : "DOMESTICO",
+      "volumen_m3" : "7.0",
+      "hay_quema" : "1"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-12-02T07:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "BASURERO",
+    "datos" : {
+      "id" : 34,
+      "uuid" : "125da834-4ec0-3fc9-8d25-6fb5b5d929b7",
+      "titulo" : "Residuos junto al andén · Getsemaní",
+      "descripcion" : "Caso ficticio de demostración 34",
+      "coord" : {
+        "lat" : 10.422468988989197,
+        "lon" : -75.54414762357766
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Getsemaní",
+      "referencia" : "Sector de ejemplo 34",
+      "severidad" : 4,
+      "estado" : "RESUELTO",
+      "area" : "Aseo",
+      "prioridad" : 48,
+      "foto" : "",
+      "creado" : "2026-10-17T04:53:25.115526900Z",
+      "actualizado" : "2026-10-17T10:53:25.115526900Z",
+      "resuelto" : "2026-10-17T10:53:25.115526900Z",
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "cerca_cuerpo_agua" : "0",
+      "tipo_residuo" : "DOMESTICO",
+      "volumen_m3" : "6.0",
+      "hay_quema" : "0"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-10-17T04:53:25.115526900Z"
+    }, {
+      "anterior" : "NUEVO",
+      "nuevo" : "VERIFICADO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-10-17T06:53:25.115526900Z"
+    }, {
+      "anterior" : "VERIFICADO",
+      "nuevo" : "EN_GESTION",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-10-17T08:53:25.115526900Z"
+    }, {
+      "anterior" : "EN_GESTION",
+      "nuevo" : "RESUELTO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-10-17T10:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "INUNDACION",
+    "datos" : {
+      "id" : 21,
+      "uuid" : "811661c4-3e3f-3f6b-bc55-2a4f2f0b9eb1",
+      "titulo" : "Agua acumulada en el cruce · Pie de la Popa",
+      "descripcion" : "Caso ficticio de demostración 21",
+      "coord" : {
+        "lat" : 10.416673177528233,
+        "lon" : -75.52617653465455
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Pie de la Popa",
+      "referencia" : "Sector de ejemplo 21",
+      "severidad" : 1,
+      "estado" : "EN_GESTION",
+      "area" : "Gestión del riesgo",
+      "prioridad" : 47,
+      "foto" : "811661c4-3e3f-3f6b-bc55-2a4f2f0b9eb1.jpg",
+      "creado" : "2026-11-08T09:53:25.115526900Z",
+      "actualizado" : "2026-11-08T13:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "vias_bloqueadas" : "0",
+      "nivel_agua_cm" : "30",
+      "viviendas_afectadas" : "0",
+      "causa" : "LLUVIA"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-11-08T09:53:25.115526900Z"
+    }, {
+      "anterior" : "NUEVO",
+      "nuevo" : "VERIFICADO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-11-08T11:53:25.115526900Z"
+    }, {
+      "anterior" : "VERIFICADO",
+      "nuevo" : "EN_GESTION",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-11-08T13:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "DANIO_VIAL",
+    "datos" : {
+      "id" : 11,
+      "uuid" : "37d5fdf0-cc3b-3448-a199-a2343f428c0e",
+      "titulo" : "Hueco sobre la calzada · Bocagrande",
+      "descripcion" : "Caso ficticio de demostración 11",
+      "coord" : {
+        "lat" : 10.400901389870224,
+        "lon" : -75.55505930859846
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Bocagrande",
+      "referencia" : "Sector de ejemplo 11",
+      "severidad" : 1,
+      "estado" : "VERIFICADO",
+      "area" : "",
+      "prioridad" : 47,
+      "foto" : "",
+      "creado" : "2026-11-25T11:53:25.115526900Z",
+      "actualizado" : "2026-11-25T13:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "hay_riesgo_accidente" : "1",
+      "profundidad_cm" : "12",
+      "es_via_principal" : "1",
+      "ancho_cm" : "65"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-11-25T11:53:25.115526900Z"
+    }, {
+      "anterior" : "NUEVO",
+      "nuevo" : "VERIFICADO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-11-25T13:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "DANIO_VIAL",
+    "datos" : {
+      "id" : 6,
+      "uuid" : "662fbc4d-8ddc-3b1b-b65a-72072867d1e6",
+      "titulo" : "Hueco sobre la calzada · Crespo",
+      "descripcion" : "Caso ficticio de demostración 6",
+      "coord" : {
+        "lat" : 10.442409429659845,
+        "lon" : -75.51305292161558
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Crespo",
+      "referencia" : "Sector de ejemplo 6",
+      "severidad" : 1,
+      "estado" : "EN_GESTION",
+      "area" : "Obras e infraestructura",
+      "prioridad" : 40,
+      "foto" : "662fbc4d-8ddc-3b1b-b65a-72072867d1e6.jpg",
+      "creado" : "2026-12-04T00:53:25.115526900Z",
+      "actualizado" : "2026-12-04T04:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "hay_riesgo_accidente" : "1",
+      "profundidad_cm" : "12",
+      "es_via_principal" : "1",
+      "ancho_cm" : "65"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-12-04T00:53:25.115526900Z"
+    }, {
+      "anterior" : "NUEVO",
+      "nuevo" : "VERIFICADO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-12-04T02:53:25.115526900Z"
+    }, {
+      "anterior" : "VERIFICADO",
+      "nuevo" : "EN_GESTION",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-12-04T04:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "INUNDACION",
+    "datos" : {
+      "id" : 41,
+      "uuid" : "3152e29b-b943-3c77-97aa-ff917a28042d",
+      "titulo" : "Agua acumulada en el cruce · Centro",
+      "descripcion" : "Caso ficticio de demostración 41",
+      "coord" : {
+        "lat" : 10.423964155645347,
+        "lon" : -75.55091506797541
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Centro",
+      "referencia" : "Sector de ejemplo 41",
+      "severidad" : 1,
+      "estado" : "NUEVO",
+      "area" : "",
+      "prioridad" : 37,
+      "foto" : "",
+      "creado" : "2026-10-05T05:53:25.115526900Z",
+      "actualizado" : "2026-10-05T05:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "vias_bloqueadas" : "0",
+      "nivel_agua_cm" : "50",
+      "viviendas_afectadas" : "0",
+      "causa" : "LLUVIA"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-10-05T05:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "DANIO_VIAL",
+    "datos" : {
+      "id" : 36,
+      "uuid" : "303c4cf0-4652-3444-8708-717ff7ba1af8",
+      "titulo" : "Hueco sobre la calzada · Manga",
+      "descripcion" : "Caso ficticio de demostración 36",
+      "coord" : {
+        "lat" : 10.41122089746686,
+        "lon" : -75.53936676278353
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Manga",
+      "referencia" : "Sector de ejemplo 36",
+      "severidad" : 1,
+      "estado" : "NUEVO",
+      "area" : "",
+      "prioridad" : 37,
+      "foto" : "303c4cf0-4652-3444-8708-717ff7ba1af8.jpg",
+      "creado" : "2026-10-13T18:53:25.115526900Z",
+      "actualizado" : "2026-10-13T18:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "hay_riesgo_accidente" : "1",
+      "profundidad_cm" : "12",
+      "es_via_principal" : "1",
+      "ancho_cm" : "65"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-10-13T18:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "BASURERO",
+    "datos" : {
+      "id" : 31,
+      "uuid" : "8f127e91-2752-3a11-9e1e-2de95380dfef",
+      "titulo" : "Residuos junto al andén · La Boquilla",
+      "descripcion" : "Caso ficticio de demostración 31",
+      "coord" : {
+        "lat" : 10.47578590890393,
+        "lon" : -75.49258742697454
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "La Boquilla",
+      "referencia" : "Sector de ejemplo 31",
+      "severidad" : 1,
+      "estado" : "NUEVO",
+      "area" : "",
+      "prioridad" : 37,
+      "foto" : "",
+      "creado" : "2026-10-22T07:53:25.115526900Z",
+      "actualizado" : "2026-10-22T07:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "cerca_cuerpo_agua" : "0",
+      "tipo_residuo" : "DOMESTICO",
+      "volumen_m3" : "3.0",
+      "hay_quema" : "1"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-10-22T07:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "INUNDACION",
+    "datos" : {
+      "id" : 26,
+      "uuid" : "1bb2bb22-5343-3fc2-bd51-8e9de73bea2a",
+      "titulo" : "Agua acumulada en el cruce · Getsemaní",
+      "descripcion" : "Caso ficticio de demostración 26",
+      "coord" : {
+        "lat" : 10.420287362866132,
+        "lon" : -75.54392504659187
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Getsemaní",
+      "referencia" : "Sector de ejemplo 26",
+      "severidad" : 1,
+      "estado" : "NUEVO",
+      "area" : "",
+      "prioridad" : 37,
+      "foto" : "",
+      "creado" : "2026-10-30T20:53:25.115526900Z",
+      "actualizado" : "2026-10-30T20:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "vias_bloqueadas" : "0",
+      "nivel_agua_cm" : "35",
+      "viviendas_afectadas" : "0",
+      "causa" : "LLUVIA"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-10-30T20:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "INUNDACION",
+    "datos" : {
+      "id" : 16,
+      "uuid" : "8f5d886a-4cb3-3ad3-9fff-caede46cf928",
+      "titulo" : "Agua acumulada en el cruce · Bazurto",
+      "descripcion" : "Caso ficticio de demostración 16",
+      "coord" : {
+        "lat" : 10.4030106991923,
+        "lon" : -75.51699778325163
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Bazurto",
+      "referencia" : "Sector de ejemplo 16",
+      "severidad" : 1,
+      "estado" : "NUEVO",
+      "area" : "",
+      "prioridad" : 37,
+      "foto" : "",
+      "creado" : "2026-11-16T22:53:25.115526900Z",
+      "actualizado" : "2026-11-16T22:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "vias_bloqueadas" : "0",
+      "nivel_agua_cm" : "25",
+      "viviendas_afectadas" : "0",
+      "causa" : "LLUVIA"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-11-16T22:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "INUNDACION",
+    "datos" : {
+      "id" : 2,
+      "uuid" : "952952cb-53db-3f0b-9c3a-2a22bcfed2d6",
+      "titulo" : "Agua acumulada en el cruce · Getsemaní",
+      "descripcion" : "Caso ficticio de demostración 2",
+      "coord" : {
+        "lat" : 10.421569692152257,
+        "lon" : -75.54499289472243
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Getsemaní",
+      "referencia" : "Sector de ejemplo 2",
+      "severidad" : 2,
+      "estado" : "VERIFICADO",
+      "area" : "",
+      "prioridad" : 36,
+      "foto" : "",
+      "creado" : "2026-12-10T20:53:25.115526900Z",
+      "actualizado" : "2026-12-10T22:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "vias_bloqueadas" : "0",
+      "nivel_agua_cm" : "11",
+      "viviendas_afectadas" : "0",
+      "causa" : "LLUVIA"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-12-10T20:53:25.115526900Z"
+    }, {
+      "anterior" : "NUEVO",
+      "nuevo" : "VERIFICADO",
+      "nota" : "Cambio simulado",
+      "fecha" : "2026-12-10T22:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "BASURERO",
+    "datos" : {
+      "id" : 1,
+      "uuid" : "29a8bf16-d98e-3399-9ec7-86f8382b8fca",
+      "titulo" : "Residuos junto al andén · Centro",
+      "descripcion" : "Caso ficticio de demostración 1",
+      "coord" : {
+        "lat" : 10.423628471867554,
+        "lon" : -75.55121618975814
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Centro",
+      "referencia" : "Sector de ejemplo 1",
+      "severidad" : 1,
+      "estado" : "NUEVO",
+      "area" : "",
+      "prioridad" : 32,
+      "foto" : "",
+      "creado" : "2026-12-12T13:53:25.115526900Z",
+      "actualizado" : "2026-12-12T13:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "cerca_cuerpo_agua" : "0",
+      "tipo_residuo" : "DOMESTICO",
+      "volumen_m3" : "1.0",
+      "hay_quema" : "1"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-12-12T13:53:25.115526900Z"
+    } ]
+  }, {
+    "tipo" : "BASURERO",
+    "datos" : {
+      "id" : 46,
+      "uuid" : "28796884-2445-3bf7-86b3-f1ef227fd150",
+      "titulo" : "Residuos junto al andén · Crespo",
+      "descripcion" : "Caso ficticio de demostración 46",
+      "coord" : {
+        "lat" : 10.444042780016094,
+        "lon" : -75.51220943298776
+      },
+      "precision" : null,
+      "fuente" : "MAPA",
+      "barrio" : "Crespo",
+      "referencia" : "Sector de ejemplo 46",
+      "severidad" : 1,
+      "estado" : "NUEVO",
+      "area" : "",
+      "prioridad" : 27,
+      "foto" : "",
+      "creado" : "2026-09-26T16:53:25.115526900Z",
+      "actualizado" : "2026-09-26T16:53:25.115526900Z",
+      "resuelto" : null,
+      "demo" : true,
+      "origen" : "DEMO"
+    },
+    "detalle" : {
+      "cerca_cuerpo_agua" : "0",
+      "tipo_residuo" : "DOMESTICO",
+      "volumen_m3" : "4.0",
+      "hay_quema" : "0"
+    },
+    "historial" : [ {
+      "anterior" : null,
+      "nuevo" : "NUEVO",
+      "nota" : "Simulación",
+      "fecha" : "2026-09-26T16:53:25.115526900Z"
+    } ]
+  } ]
+}

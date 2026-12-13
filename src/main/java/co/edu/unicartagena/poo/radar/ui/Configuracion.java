@@ -62,6 +62,9 @@ public final class Configuracion extends JScrollPane {
     campo("BASURERO", t("basurero_m_"));
     campo("INUNDACION", t("inundacion_m_"));
     campo("DANIO_VIAL", t("dano_vial_m_"));
+    for (String tipo : a.s.tipos().claves())
+      if (!Set.of("BASURERO", "INUNDACION", "DANIO_VIAL").contains(tipo))
+        campo(tipo, nombre(tipo) + " (m)");
     campo("radioZona", t("radio_de_zona_m_"));
     campo("minZona", t("minimo_por_zona"));
     campo("peso", t("peso_de_severidad"));
@@ -99,6 +102,7 @@ public final class Configuracion extends JScrollPane {
             }),
         "span 2,growx");
     contenido.add(etiqueta(t("sin_contacto_osm_se_usa_la_cache_o_la_cuadric")), "span 4");
+    contenido.add(boton(t("entidades"), this::editarEntidades), "span 2,growx");
     seccion(t("datos_locales"));
     contenido.add(etiqueta(cfg.home), "span 2");
     contenido.add(
@@ -118,6 +122,33 @@ public final class Configuracion extends JScrollPane {
             }),
         "span 2,growx");
     tecla(app.f.getRootPane(), "control COMMA", () -> app.f.showPage(4));
+  }
+
+  private void editarEntidades() {
+    app.tasks.run(
+        app.s.repo()::entidades,
+        datos -> {
+          var form = new JPanel(new MigLayout("wrap 2,fillx", "[][grow,fill]"));
+          var entradas = new LinkedHashMap<String, JTextField>();
+          datos.forEach(
+              (area, entidad) -> {
+                form.add(etiqueta(area));
+                var campo = new JTextField(entidad, 26);
+                entradas.put(area, campo);
+                form.add(campo);
+              });
+          if (JOptionPane.showConfirmDialog(
+                  this, form, t("entidades"), JOptionPane.OK_CANCEL_OPTION)
+              != JOptionPane.OK_OPTION) return;
+          var cambios = new LinkedHashMap<String, String>();
+          entradas.forEach((area, campo) -> cambios.put(area, campo.getText().strip()));
+          app.tasks.run(
+              () -> {
+                app.s.repo().actualizarEntidades(cambios);
+                return true;
+              },
+              ok -> JOptionPane.showMessageDialog(this, t("configuracion_guardada_")));
+        });
   }
 
   private void seccion(String s) {
@@ -145,6 +176,9 @@ public final class Configuracion extends JScrollPane {
         double x = Double.parseDouble(v);
         if (!Double.isFinite(x)
             || Math.abs(x) > 10000
+            || Set.of("minZona", "peso", "edad", "bono", "recurrencia").contains(k)
+                && x != Math.rint(x)
+            || k.equals("minZona") && x < 2
             || k.equals("escala") && (x < .8 || x > 1.5)
             || !Set.of("norte", "sur", "este", "oeste").contains(k) && x <= 0)
           throw new IllegalArgumentException(t("valor_fuera_de_rango_en_") + k);

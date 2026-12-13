@@ -33,9 +33,19 @@ class MapaPresenterTest {
   }
 
   @Test
-  void actualizaVista() {
+  void actualizaVista(@org.junit.jupiter.api.io.TempDir java.nio.file.Path dir) throws Exception {
     var r = new InMemoryIncidenteRepository();
     var llamadas = new ArrayList<String>();
+    var clic = new java.util.concurrent.atomic.AtomicReference<Consumer<Incidente>>();
+    var datos = new java.util.concurrent.atomic.AtomicReference<List<Incidente>>();
+    var caso = new java.util.concurrent.atomic.AtomicReference<Incidente>();
+    new Demo(
+            new IncidenteService(
+                r,
+                new TipoIncidenciaRegistry(),
+                new co.edu.unicartagena.poo.radar.io.AppConfig(dir),
+                Clock.systemUTC()))
+        .generar();
     var v =
         (MapaPort)
             java.lang.reflect.Proxy.newProxyInstance(
@@ -43,10 +53,33 @@ class MapaPresenterTest {
                 new Class[] {MapaPort.class},
                 (p, m, a) -> {
                   llamadas.add(m.getName());
+                  if (m.getName().equals("alSeleccionar")) clic.set((Consumer<Incidente>) a[0]);
                   return null;
                 });
     var presenter = new MapaPresenter(v, new DirectTaskRunner(), r);
-    presenter.cargar(data -> presenter.filtrar(data, x -> true));
-    assertEquals(List.of("setMarcadores"), llamadas);
+    presenter.observar(datos::set, caso::set);
+    presenter.cargar(
+        data ->
+            presenter.filtrar(data, new MapaPresenter.Filtro("", null, null, null, Instant.EPOCH)));
+    assertEquals(List.of("alSeleccionar", "setMarcadores"), llamadas);
+    assertEquals(44, datos.get().size());
+    var i = datos.get().getFirst();
+    clic.get().accept(i);
+    assertSame(i, caso.get());
+    presenter.filtrar(
+        r.findAll(),
+        new MapaPresenter.Filtro(
+            i.d().titulo().toUpperCase(Locale.ROOT),
+            i.tipo(),
+            i.d().estado(),
+            i.d().nivel(),
+            Instant.EPOCH));
+    assertTrue(datos.get().contains(i));
+    presenter.filtrar(
+        r.findAll(),
+        new MapaPresenter.Filtro("", null, EstadoIncidente.DESCARTADO, null, Instant.EPOCH));
+    assertEquals(6, datos.get().size());
+    presenter.filtrar(r.findAll(), new MapaPresenter.Filtro("", null, null, null, Instant.MAX));
+    assertTrue(datos.get().isEmpty());
   }
 }

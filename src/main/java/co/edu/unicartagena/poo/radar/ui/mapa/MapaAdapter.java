@@ -55,6 +55,7 @@ public final class MapaAdapter extends JXMapViewer implements MapaPort {
   private String base = t("sin_mapa_base");
 
   public MapaAdapter(AppConfig cfg, Teselas tiles, TaskRunner runner) {
+    this.cfg = cfg;
     this.tiles = tiles;
     radio = cfg.num("radioZona");
     tasks = runner;
@@ -146,6 +147,10 @@ public final class MapaAdapter extends JXMapViewer implements MapaPort {
         });
     tecla(this, "ESCAPE", () -> setModoRegistro(false));
     tecla(this, "EQUALS", () -> zoom(1));
+    tecla(this, "ADD", () -> zoom(1));
+    tecla(this, "PLUS", () -> zoom(1));
+    tecla(this, "shift EQUALS", () -> zoom(1));
+    tecla(this, "SUBTRACT", () -> zoom(-1));
     tecla(this, "MINUS", () -> zoom(-1));
     tecla(this, "0", () -> ajustarA(items));
   }
@@ -196,6 +201,7 @@ public final class MapaAdapter extends JXMapViewer implements MapaPort {
             + "    ·    "
             + items.size()
             + t("_reportes")
+            + (fuente.isBlank() ? "" : "    ·    " + fuente)
             + (modo ? t("_coloque_el_punto_y_pulse_enter_esc_cancela_") : ""));
   }
 
@@ -214,6 +220,7 @@ public final class MapaAdapter extends JXMapViewer implements MapaPort {
   }
 
   public void refrescar() {
+    radio = cfg.num("radioZona");
     memoria.clear();
     repaint();
   }
@@ -232,7 +239,14 @@ public final class MapaAdapter extends JXMapViewer implements MapaPort {
   }
 
   public void marcar(Coordenada c) {
+    ubicacion(c, "MAPA", null);
+  }
+
+  public void ubicacion(Coordenada c, String origen, Double metros) {
     punto = c;
+    fuente = origen;
+    precision = metros;
+    actualizar();
     repaint();
   }
 
@@ -327,7 +341,10 @@ public final class MapaAdapter extends JXMapViewer implements MapaPort {
 
   private List<GeoCluster.Zona> zonas = List.of();
   private boolean visibles;
+  private final AppConfig cfg;
   private double radio;
+  private String fuente = "";
+  private Double precision;
   private final List<Rectangle> usados = new ArrayList<>();
 
   private void rotulo(Graphics2D g, Point p, String barrio) {
@@ -414,7 +431,10 @@ public final class MapaAdapter extends JXMapViewer implements MapaPort {
               ? new Ellipse2D.Double(x - r, y - r, 2 * r, 2 * r)
               : i.tipo().equals("BASURERO")
                   ? new RoundRectangle2D.Double(x - r, y - r, 2 * r, 2 * r, 5, 5)
-                  : new Polygon(new int[] {x, x - r, x + r}, new int[] {y - r, y + r, y + r}, 3);
+                  : i.tipo().equals("DANIO_VIAL")
+                      ? new Polygon(new int[] {x, x - r, x + r}, new int[] {y - r, y + r, y + r}, 3)
+                      : new Polygon(
+                          new int[] {x, x + r, x, x - r}, new int[] {y - r, y, y + r, y}, 4);
       if (d.id() == selected) {
         g.setColor(new Color(0x008799));
         g.setStroke(new BasicStroke(3));
@@ -438,6 +458,20 @@ public final class MapaAdapter extends JXMapViewer implements MapaPort {
     }
     if (punto != null) {
       var p = pos(punto);
+      if (precision != null && precision > 0) {
+        double escala =
+            156543.03392
+                * Math.cos(Math.toRadians(Math.clamp(punto.lat(), -85, 85)))
+                / Math.pow(2, 19 - getZoom());
+        double metrosPx = Math.min(1e7, precision / escala);
+        var margen =
+            new Ellipse2D.Double(p.x - metrosPx, p.y - metrosPx, 2 * metrosPx, 2 * metrosPx);
+        g.setColor(new Color(0, 140, 149, 48));
+        g.fill(margen);
+        g.setColor(new Color(0, 140, 149, 180));
+        g.setStroke(new BasicStroke(1.5f));
+        g.draw(margen);
+      }
       g.setColor(new Color(0x008c95));
       g.setStroke(new BasicStroke(3));
       g.drawOval(p.x - 15, p.y - 15, 30, 30);

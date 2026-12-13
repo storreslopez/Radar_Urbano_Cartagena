@@ -14,3 +14,5 @@ Santiago Torres, Estiben Yesid, Jeishler Yepes
 Use los filtros del mapa o la lista. En Estadísticas consulte los totales de la base y baje a Zonas críticas. Ver en el mapa centra el grupo. Desde Archivos elija formato y decida si exporta solo la selección visible. Para importar, revise el informe, complete los campos solicitados y confirme.
 
 En Configuración puede quitar la demostración. Haga una copia primero. Conservará los registros propios. La restauración general sí reemplaza la base y las fotografías.
+
+En Lista, Ver detalle abre una ventana independiente. El doble clic centra el mapa. Para editar la entidad que se sugiere al cambiar de estado, abra Configuración y seleccione Editar entidades sugeridas por área. La sugerencia no implica una asignación oficial.

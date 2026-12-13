@@ -15,6 +15,7 @@ public final class Textos {
       ResourceBundle.getBundle("messages", Locale.forLanguageTag("es-CO"));
 
   public static String t(String k) {
+    if (k.startsWith("campo.") && !B.containsKey(k)) return k.substring(6).replace('_', ' ');
     return B.getString(k);
   }
 }

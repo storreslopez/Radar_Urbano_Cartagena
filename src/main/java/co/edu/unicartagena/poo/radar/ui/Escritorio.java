@@ -47,6 +47,7 @@ public final class Escritorio {
   final MapaPresenter presenter;
   List<Incidente> items = List.of();
   final JPanel panel = new JPanel(new BorderLayout()), lateral = new JPanel(new BorderLayout());
+  final JCheckBox zonas = new JCheckBox(t("zonas_criticas"));
   final JLabel aviso = etiqueta("");
   final JComboBox<String> tipo = new JComboBox<>(),
       estado = new JComboBox<>(),
@@ -72,8 +73,7 @@ public final class Escritorio {
                       && !confirma(f, t("_usar_el_punto_fuera_de_cartagena_"))) return;
                   f.showPage(0);
                   mapa.centrarEn(p.coord());
-                  mapa.marcar(p.coord());
-                  f.status.setText(p.toString());
+                  mapa.ubicacion(p.coord(), p.fuente(), p.metros());
                   tasks.run(
                       s.repo()::barrios,
                       b -> {
@@ -138,12 +138,18 @@ public final class Escritorio {
           });
       ley.add(l);
     }
-    var zonas = new JCheckBox(t("zonas_criticas"));
-    zonas.addActionListener(x -> mapa.mostrarZonas(zonas.isSelected()));
+
+    zonas.addItemListener(x -> mapa.mostrarZonas(zonas.isSelected()));
     ley.add(zonas);
     panel.add(ley, BorderLayout.SOUTH);
     mapa.alColocarPunto(c -> editar(null, c));
-    tecla(panel, "N", () -> mapa.setModoRegistro(true));
+    tecla(
+        f.getRootPane(),
+        "N",
+        () -> {
+          f.showPage(0);
+          mapa.setModoRegistro(true);
+        });
     f.page(0, panel);
     f.search.addActionListener(
         e -> {
@@ -164,9 +170,10 @@ public final class Escritorio {
                 .findFirst()
                 .ifPresent(i -> mapa.centrarEn(i.d().coord()));
         });
-    mapa.alSeleccionar(this::detalle);
-    tecla(panel, "F5", this::cargar);
-    tecla(panel, "control F", () -> f.search.requestFocusInWindow());
+    presenter.observar(this::mostrarFiltrados, this::detalle);
+    tecla(f.getRootPane(), "F5", this::cargar);
+    tecla(panel, "F", () -> f.search.requestFocusInWindow());
+    tecla(f.getRootPane(), "control F", () -> f.search.requestFocusInWindow());
     cargar();
   }
 
@@ -184,25 +191,25 @@ public final class Escritorio {
     var corte =
         Instant.now()
             .minus(Duration.ofDays(new int[] {1000000, 7, 30, 90}[fechaFiltro.getSelectedIndex()]));
-    var data =
-        items.stream()
-            .filter(i -> i.d().creado().isAfter(corte))
-            .filter(
-                i ->
-                    (tipo.getSelectedIndex() == 0
-                            || nombre(i.tipo()).equals(tipo.getSelectedItem()))
-                        && (estado.getSelectedIndex() == 0
-                            ? i.d().estado() != EstadoIncidente.DESCARTADO
-                            : i.d().estado().toString().equals(estado.getSelectedItem()))
-                        && (prioridad.getSelectedIndex() == 0
-                            || i.d().nivel().name().equals(prioridad.getSelectedItem()))
-                        && (i.d().titulo() + " " + i.d().barrio() + " " + i.d().referencia())
-                            .toLowerCase(Locale.ROOT)
-                            .contains(q))
-            .toList();
+    var especialidad =
+        tipo.getSelectedIndex() == 0
+            ? null
+            : new ArrayList<>(s.tipos().claves()).get(tipo.getSelectedIndex() - 1);
+    var estadoElegido =
+        estado.getSelectedIndex() == 0
+            ? null
+            : EstadoIncidente.values()[estado.getSelectedIndex() - 1];
+    var nivel =
+        prioridad.getSelectedIndex() == 0
+            ? null
+            : NivelPrioridad.values()[prioridad.getSelectedIndex() - 1];
+    presenter.filtrar(
+        items, new MapaPresenter.Filtro(q, especialidad, estadoElegido, nivel, corte));
+  }
+
+  private void mostrarFiltrados(List<Incidente> data) {
     visibles = data;
     lista.mostrar(data);
-    presenter.filtrar(data, x -> true);
     aviso.setText(
         data.isEmpty()
             ? t("sin_resultados")
@@ -214,14 +221,33 @@ public final class Escritorio {
   }
 
   void detalle(Incidente i) {
+    presentarDetalle(i, null);
+  }
+
+  void ventana(Incidente i) {
+    var dialog = new JDialog(f, t("ver_detalle"), false);
+    dialog.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+    presentarDetalle(i, dialog);
+    dialog.setSize(435, Math.min(730, f.getHeight()));
+    dialog.setLocationRelativeTo(f);
+    dialog.setVisible(true);
+  }
+
+  private void presentarDetalle(Incidente i, JDialog dialog) {
     var d = i.d();
-    mapa.seleccionar(d.id());
-    lateral.removeAll();
+    if (dialog == null) {
+      mapa.seleccionar(d.id());
+      lateral.removeAll();
+    }
     var body = new JPanel(new MigLayout("wrap 1,fillx,insets 16,gap 10", "[205!,fill]"));
     body.add(
         boton(
             t("cerrar_detalle"),
             () -> {
+              if (dialog != null) {
+                dialog.dispose();
+                return;
+              }
               lateral.removeAll();
               panel.revalidate();
               panel.repaint();
@@ -247,10 +273,32 @@ public final class Escritorio {
       body.add(img);
       tasks.run(() -> fotos.miniatura(d.foto()), v -> img.setIcon(new ImageIcon(v)));
     }
-    body.add(boton(t("centrar_en_el_mapa"), () -> mapa.centrarEn(d.coord())));
-    body.add(boton(t("editar"), () -> editar(i, d.coord())));
+    body.add(
+        boton(
+            t("centrar_en_el_mapa"),
+            () -> {
+              if (dialog != null) {
+                dialog.dispose();
+                f.showPage(0);
+                detalle(i);
+              }
+              mapa.centrarEn(d.coord());
+            }));
+    body.add(
+        boton(
+            t("editar"),
+            () -> {
+              if (dialog != null) dialog.dispose();
+              editar(i, d.coord());
+            }));
     if (!d.estado().siguientes().isEmpty())
-      body.add(principal(t("cambiar_estado"), () -> cambiar(List.of(i))));
+      body.add(
+          principal(
+              t("cambiar_estado"),
+              () -> {
+                if (dialog != null) dialog.dispose();
+                cambiar(List.of(i));
+              }));
     var texto = new JTextArea(4, 15);
     texto.setEditable(false);
     texto.setLineWrap(true);
@@ -258,6 +306,15 @@ public final class Escritorio {
     texto.setOpaque(false);
     texto.setText(d.descripcion() + "\n" + d.referencia() + "\n" + d.area());
     body.add(texto);
+    body.add(etiqueta(t("severidad") + "   " + d.severidad() + " / 5"));
+    body.add(etiqueta(t("ultimaEdicion") + "   " + fecha(d.actualizado())));
+    if (d.resuelto() != null)
+      body.add(etiqueta(t("fechaResolucion") + "   " + fecha(d.resuelto())));
+    var uuid = new JTextField(d.uuid());
+    uuid.setEditable(false);
+    uuid.setCaretPosition(0);
+    body.add(etiqueta("UUID"));
+    body.add(uuid);
     for (var field : s.tipos().tipo(i.tipo()).campos())
       body.add(
           etiqueta(
@@ -294,7 +351,12 @@ public final class Escritorio {
                         + "  ·  "
                         + Math.round(Haversine.metros(x.d().coord(), d.coord()))
                         + " m",
-                    () -> detalle(x)));
+                    () -> {
+                      if (dialog != null) {
+                        dialog.dispose();
+                        ventana(x);
+                      } else detalle(x);
+                    }));
           body.revalidate();
         });
     tasks.run(
@@ -317,6 +379,10 @@ public final class Escritorio {
     var scroll = new JScrollPane(body);
     scroll.setPreferredSize(new Dimension(310, 450));
     scroll.getVerticalScrollBar().setUnitIncrement(16);
+    if (dialog != null) {
+      dialog.add(scroll);
+      return;
+    }
     lateral.add(scroll);
     panel.revalidate();
     panel.repaint();
@@ -331,12 +397,15 @@ public final class Escritorio {
       return;
     }
     tasks.run(
-        s.repo()::areas,
+        s.repo()::entidades,
         areas -> {
           var destino = new JComboBox<>(destinos.toArray(EstadoIncidente[]::new));
           var area = new JComboBox<String>();
           area.addItem("");
-          areas.forEach(area::addItem);
+          areas.keySet().forEach(area::addItem);
+          var entidad = etiqueta("");
+          area.addActionListener(
+              e -> entidad.setText(areas.getOrDefault(area.getSelectedItem(), "")));
           area.setSelectedItem(d.area());
           var nota = new JTextField(25);
           if (JOptionPane.showConfirmDialog(
@@ -346,6 +415,7 @@ public final class Escritorio {
                     destino,
                     t("area_responsable"),
                     area,
+                    entidad,
                     t("motivo_o_nota"),
                     nota
                   },

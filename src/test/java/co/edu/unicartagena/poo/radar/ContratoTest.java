@@ -33,6 +33,9 @@ class ContratoTest {
     migrar.iniciar();
     migrar.iniciar();
     var sqlite = new SqliteIncidenteRepository(p, r);
+    assertEquals(5, sqlite.entidades().size());
+    sqlite.actualizarEntidades(Map.of("Aseo", "Ejemplo ficticio"));
+    assertEquals("Ejemplo ficticio", sqlite.entidades().get("Aseo"));
     for (IncidenteRepository repo :
         List.<IncidenteRepository>of(sqlite, new InMemoryIncidenteRepository())) {
       var s = new IncidenteService(repo, r, cfg, Clock.systemUTC());

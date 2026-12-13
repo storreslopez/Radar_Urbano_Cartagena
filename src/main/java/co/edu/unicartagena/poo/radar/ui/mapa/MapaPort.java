@@ -32,6 +32,9 @@ public interface MapaPort {
 
   void marcar(Coordenada c);
 
+  /** Conserva la procedencia de una lectura confirmada y su margen en metros. */
+  void ubicacion(Coordenada c, String fuente, Double metros);
+
   void zoom(int paso);
 
   void estado(Consumer<String> evento);

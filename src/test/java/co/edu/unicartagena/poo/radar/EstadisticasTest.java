@@ -42,6 +42,9 @@ class EstadisticasTest {
       assertEquals(x.getLong(1), info.abiertos());
       assertEquals(x.getLong(2), info.criticos());
     }
+    assertEquals(39, info.abiertos());
+    assertEquals(23, info.puntos().values().stream().mapToLong(n -> n).sum());
+    assertEquals(16, info.reincidencias().values().stream().mapToLong(n -> n).sum());
     assertEquals(r.contarPorBarrio(), info.barrios());
     assertEquals(r.serieMensual(), info.meses());
     assertTrue(info.zonas().size() >= 8);

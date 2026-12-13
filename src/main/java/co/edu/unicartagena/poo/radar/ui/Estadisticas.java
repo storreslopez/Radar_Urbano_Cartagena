@@ -102,13 +102,26 @@ final class Estadisticas extends JPanel {
               t("ver_en_el_mapa"),
               () -> {
                 app.f.showPage(0);
-                app.mapa.mostrarZonas(true);
+                app.zonas.setSelected(true);
                 app.mapa.centrarEn(z.centro());
               }));
       todo.add(row);
     }
     todo.add(titulo(t("puntos_activos_por_barrio")));
-    r.puntos().forEach((k, v) -> todo.add(etiqueta(k + "    " + v)));
+    var tabla = new JPanel(new MigLayout("wrap 4,fillx", "[grow,fill]24[right]24[right]24[right]"));
+    for (var nombre : List.of(t("barrio"), t("abiertos"), t("puntos_activos"), t("reincidencias")))
+      tabla.add(etiqueta(nombre));
+    r.puntos()
+        .forEach(
+            (k, v) -> {
+              var rep = r.reincidencias().get(k);
+              tabla.add(etiqueta(k.isBlank() ? t("sinBarrio") : k));
+              tabla.add(etiqueta(v + rep));
+              tabla.add(etiqueta(v));
+              tabla.add(etiqueta(rep));
+            });
+    todo.add(tabla);
+    todo.add(etiqueta(t("explicarReincidencias")));
     var scroll = new JScrollPane(todo);
     scroll.getVerticalScrollBar().setUnitIncrement(20);
     add(scroll);
@@ -169,9 +182,23 @@ final class Estadisticas extends JPanel {
                 new org.apache.commons.csv.CSVPrinter(
                     w, org.apache.commons.csv.CSVFormat.RFC4180.builder().setDelimiter(';').get());
             csv.printRecord("Indicador", "Grupo", "Cantidad");
-            var grupos = List.of("Puntos activos", "Tipo", "Barrio", "Mes", "Prioridad");
+            csv.printRecord("Abiertos", "Total", r.abiertos());
+            csv.printRecord("Críticos activos", "Total", r.criticos());
+            csv.printRecord("Resueltos este mes", "Total", r.resueltos());
+            if (r.horas().isPresent())
+              csv.printRecord("Resolución media en horas", "Total", r.horas().getAsDouble());
+            csv.printRecord("Zonas críticas", "Total", r.zonas().size());
+            var grupos =
+                List.of("Puntos activos", "Reincidencias", "Tipo", "Barrio", "Mes", "Prioridad");
             int n = 0;
-            for (var m : List.of(r.puntos(), r.tipos(), r.barrios(), r.meses(), r.prioridades())) {
+            for (var m :
+                List.of(
+                    r.puntos(),
+                    r.reincidencias(),
+                    r.tipos(),
+                    r.barrios(),
+                    r.meses(),
+                    r.prioridades())) {
               for (var x : m.entrySet())
                 csv.printRecord(grupos.get(n), Intercambio.seguro(x.getKey()), x.getValue());
               n++;

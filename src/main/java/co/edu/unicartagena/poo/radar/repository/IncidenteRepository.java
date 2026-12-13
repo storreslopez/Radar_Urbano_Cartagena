@@ -31,6 +31,15 @@ public interface IncidenteRepository {
     return List.of();
   }
 
+  /** Entidades orientativas que el operador puede corregir sin renombrar las áreas. */
+  default Map<String, String> entidades() {
+    return Map.of();
+  }
+
+  default void actualizarEntidades(Map<String, String> cambios) {
+    if (!cambios.isEmpty()) throw new UnsupportedOperationException();
+  }
+
   default List<String> areas() {
     return List.of();
   }
