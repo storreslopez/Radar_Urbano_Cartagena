@@ -55,6 +55,8 @@ for nombre, titulo in zip(["vista0","oscuro","formulario","vista1","detalle","vi
                         ["01_Mapa","02_Tema_oscuro","03_Formulario","04_Lista","05_Detalle","06_Estadisticas","07_Archivos"]):
     if (args.capturas / (nombre + ".png")).exists():
         copiar(args.capturas / (nombre + ".png"), doc / "Capturas" / (titulo + ".png"))
+if Path("entregables/Capturas").is_dir():
+    copiar("entregables/Capturas", doc / "Capturas")
 guion = "13-guion-de-sustentacion.md"
 copiar(Path("docs") / guion, ppt / guion)
 for n in ["pom.xml", "README.md", "INTEGRANTES.md", "THIRD_PARTY.md", "DECISIONES.md",
