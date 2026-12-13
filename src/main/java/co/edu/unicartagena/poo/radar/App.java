@@ -14,6 +14,9 @@ import co.edu.unicartagena.poo.radar.service.*;
 import co.edu.unicartagena.poo.radar.task.*;
 import co.edu.unicartagena.poo.radar.ui.*;
 import co.edu.unicartagena.poo.radar.ui.theme.*;
+import java.awt.Desktop;
+import java.io.IOException;
+import java.net.URI;
 import java.nio.file.*;
 import javax.swing.*;
 
@@ -106,27 +109,50 @@ public final class App {
                   new RespaldoService(db, cfg.home.resolve("backups"))));
           frame.page(4, new Configuracion(desktop, tiles, theme));
           frame.help.addActionListener(
-              x ->
-                  JOptionPane.showMessageDialog(
-                      frame,
-                      new Object[] {
-                        frame.getTitle() + " 1.0.0",
-                        t("santiago_torres_estiben_yesid_y_jeishler_yepe"),
-                        t("universidad_de_cartagena_poo_2026_2"),
-                        t("los_datos_de_demostracion_son_ficticios_"),
-                        t("n_registra_ctrl_s_guarda_ctrl_f_busca_ctrl_e_"),
-                        t("flatlaf_apache_2_0_sqlite_jdbc_apache_2_0_jxm"),
-                        t("consulte_third_party_md_para_las_demas_licenc"),
-                        t("_colaboradores_de_openstreetmap")
-                      },
-                      t("acerca_de"),
-                      JOptionPane.INFORMATION_MESSAGE));
+              x -> {
+                int opcion =
+                    JOptionPane.showOptionDialog(
+                        frame,
+                        new Object[] {
+                          frame.getTitle() + " 1.0.0",
+                          t("santiago_torres_estiben_yesid_y_jeishler_yepe"),
+                          t("universidad_de_cartagena_poo_2026_2"),
+                          t("los_datos_de_demostracion_son_ficticios_"),
+                          t("n_registra_ctrl_s_guarda_ctrl_f_busca_ctrl_e_"),
+                          t("flatlaf_apache_2_0_sqlite_jdbc_apache_2_0_jxm"),
+                          t("_colaboradores_de_openstreetmap")
+                        },
+                        t("acerca_de"),
+                        JOptionPane.DEFAULT_OPTION,
+                        JOptionPane.INFORMATION_MESSAGE,
+                        null,
+                        new Object[] {t("cerrar_acerca"), t("abrir_guia_web")},
+                        t("cerrar_acerca"));
+                if (opcion == 1) abrirGuia(frame, tasks);
+              });
           theme.listen(x -> desktop.cargar());
           frame.showPage(0);
           frame.setVisible(true);
 
           if (Boolean.getBoolean("ruc.smoke"))
             new Timer(2000, e -> System.exit(frame.isShowing() ? 0 : 1)).start();
+        });
+  }
+
+  /** Abre la guía solo a petición del usuario y ofrece la URL si falta un navegador. */
+  private static void abrirGuia(MainFrame frame, TaskRunner tasks) {
+    String url = t("guia_url");
+    tasks.run(
+        () -> {
+          try {
+            Desktop.getDesktop().browse(URI.create(url));
+            return true;
+          } catch (IOException | UnsupportedOperationException | SecurityException ex) {
+            return false;
+          }
+        },
+        abierto -> {
+          if (!abierto) JOptionPane.showInputDialog(frame, t("guia_copiar"), url);
         });
   }
 }

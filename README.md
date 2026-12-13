@@ -1,16 +1,28 @@
 # Radar Urbano Cartagena
 
-**Aplicación de escritorio para registrar, ubicar y priorizar incidentes en Cartagena de Indias.** Permite hacer seguimiento a basureros satélite, inundaciones y daños viales desde el primer aviso hasta su resolución.
+**¿Qué punto de la ciudad conviene atender primero?** Radar Urbano permite registrar basureros satélite, inundaciones y daños viales, comparar su prioridad y seguir cada caso hasta su resolución.
 
-[Descargar la guía interactiva](https://github.com/storreslopez/Radar_Urbano_Cartagena/raw/refs/heads/main/docs/index.html) · [Ejecutar el proyecto](#ejecutar-el-proyecto) · [Probar la demo](#probar-la-demo) · [Explorar los diagramas](diagramas/export/)
+**[Abrir la guía interactiva](https://storreslopez.github.io/Radar_Urbano_Cartagena/)** · [Manual](https://storreslopez.github.io/Radar_Urbano_Cartagena/#11) · [Diagramas UML](https://storreslopez.github.io/Radar_Urbano_Cartagena/#uml) · [Guion de sustentación](https://storreslopez.github.io/Radar_Urbano_Cartagena/#13)
 
-![Mapa de Radar Urbano Cartagena con reportes simulados agrupados por ubicación](tools/web/capturas/city.webp)
+[![Mapa de Radar Urbano Cartagena con reportes simulados](docs/mapa.webp)](https://storreslopez.github.io/Radar_Urbano_Cartagena/)
 
-*Vista de la aplicación con datos ficticios. Cartografía © [Colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright).*
+*Aplicación de escritorio desarrollada en Java 21 con Swing, FlatLaf y SQLite. Datos ficticios. Cartografía © [Colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright).*
 
-## Ejecutar el proyecto
+## Explorar el proyecto en el navegador
 
-Necesitas un **JDK 21** con entorno gráfico y **Maven 3.9**. La primera compilación descarga las dependencias de Maven Central. Comprueba con `mvn -v` que Maven usa Java 21.
+La [guía de Radar Urbano](https://storreslopez.github.io/Radar_Urbano_Cartagena/) reúne el manual, las capturas y la documentación técnica. Pulsa **Ctrl + K** o **⌘ + K** para buscar un tema.
+
+| Para la sustentación | Qué puedes probar |
+| --- | --- |
+| [Calculadora de prioridad](https://storreslopez.github.io/Radar_Urbano_Cartagena/#PRIORIDAD) | Cambia la severidad, la antigüedad y los riesgos del caso de La Boquilla. |
+| [Ciclo de un reporte](https://storreslopez.github.io/Radar_Urbano_Cartagena/#estados) | Verifica un aviso, asigna un área, resuélvelo y prueba a reabrirlo. |
+| [Diseño orientado a objetos](https://storreslopez.github.io/Radar_Urbano_Cartagena/#10) | Identifica herencia, polimorfismo y los principios SOLID en el código. |
+| [Diagramas UML](https://storreslopez.github.io/Radar_Urbano_Cartagena/#uml) | Amplía las 14 vistas del sistema o descarga sus versiones SVG. |
+| [Pruebas](https://storreslopez.github.io/Radar_Urbano_Cartagena/#09) | Consulta los escenarios de validación y la [cobertura por capa](https://storreslopez.github.io/Radar_Urbano_Cartagena/#COBERTURA). |
+
+## Ejecutar la aplicación
+
+Necesitas un **JDK 21** con entorno gráfico y **Maven 3.9**. Comprueba con `mvn -v` que Maven usa Java 21. La primera compilación descarga las dependencias de Maven Central.
 
 ```sh
 git clone https://github.com/storreslopez/Radar_Urbano_Cartagena.git
@@ -19,73 +31,30 @@ mvn clean verify
 java -jar target/radar.jar
 ```
 
-Para los siguientes inicios basta con ejecutar el JAR con Java 21. La base SQLite, las fotos, las preferencias y la caché se guardan en `~/.radar-urbano-cartagena/`. La aplicación funciona en un solo equipo, sin cuentas ni servidor propio.
+Después de compilar, puedes iniciar el JAR con Java 21 sin abrir un IDE. La base de datos, las fotos, las preferencias y la caché se guardan en `~/.radar-urbano-cartagena/`. Si se interrumpe la conexión, el mapa conserva los marcadores y muestra las calles guardadas o una cuadrícula.
 
-## Probar la demo
+## Demostración en clase
 
-Para ensayar sin modificar tu perfil habitual, inicia la aplicación desde la raíz del proyecto con un directorio independiente.
-
-```sh
-java "-Druc.home=target/ensayo" -jar target/radar.jar
-```
-
-Este perfil es temporal. El comando `mvn clean` elimina el directorio `target/`.
-
-1. **Ubica un reporte.** Busca *La Boquilla* y pulsa Enter. Un perfil nuevo incluye 50 reportes simulados. La vista inicial oculta los seis descartados.
-2. **Revisa la prioridad.** Abre el primer basurero de la lista. El caso 15 obtiene 90 puntos por severidad, antigüedad, quema y cercanía a otro reporte activo.
-3. **Compara los resultados.** En Estadísticas, los 39 reportes activos se agrupan en 23 puntos. Las 16 reincidencias cuentan avisos adicionales en esos lugares.
-4. **Registra un incidente.** En Mi ubicación, carga el [recorrido GPX de ejemplo](demo/recorrido_demo.gpx). Guarda el aviso, verifícalo y selecciona un área para pasarlo a gestión.
-5. **Comparte o respalda.** Exporta la selección desde Archivos. Usa CSV para una hoja de cálculo, GeoJSON para un mapa o JSON para conservar el historial. El respaldo ZIP incluye la base y las fotos.
-
-Sin conexión, la aplicación utiliza las calles guardadas en caché. Donde falten imágenes conserva los marcadores sobre una cuadrícula.
-
-## Guía interactiva
-
-Abre [`docs/index.html`](docs/index.html) en un navegador después de clonar el repositorio o [descarga el HTML](https://github.com/storreslopez/Radar_Urbano_Cartagena/raw/refs/heads/main/docs/index.html). Es un archivo autónomo que funciona sin internet. Usa **Ctrl + K** o **⌘ + K** para buscar.
-
-- **Manual de usuario** con capturas de la aplicación y solución de problemas.
-- **Calculadora de prioridad** y **simulador de estados** para ensayar las reglas sin cambiar la base.
-- **14 diagramas UML** con zoom y descarga en SVG.
-- **Guía técnica** con arquitectura, pruebas, cobertura y ejemplos de SOLID.
-
-<details>
-<summary>Publicar la guía en GitHub Pages</summary>
-
-En la [configuración de Pages](https://github.com/storreslopez/Radar_Urbano_Cartagena/settings/pages), selecciona **Deploy from a branch**, elige la rama **main** y la carpeta **/docs**, y pulsa **Save**. Cuando termine el despliegue, la guía estará en [storreslopez.github.io/Radar_Urbano_Cartagena/](https://storreslopez.github.io/Radar_Urbano_Cartagena/).
-
-La carpeta de publicación contiene el HTML y `.nojekyll`. Pages sirve la guía estática. La aplicación Java sigue ejecutándose en el equipo del usuario.
-
-</details>
-
-## Código y pruebas
-
-| Ruta | Contenido |
-| --- | --- |
-| [src/main](src/main/) | Interfaz Swing y FlatLaf, mapa, reglas del dominio, persistencia y migraciones |
-| [src/test](src/test/) | Pruebas JUnit de contratos, geolocalización, archivos, arquitectura y accesibilidad |
-| [demo](demo/) | Reportes ficticios, recorrido GPX y sentencias NMEA simuladas |
-| [diagramas](diagramas/) | Modelo editable en draw.io y fuentes PlantUML |
-| [ejemplos/alumbrado](ejemplos/alumbrado/) | Extensión de ejemplo para incorporar un cuarto tipo de incidente |
-| [tools](tools/) | Generación de la guía, diagramas y medición de cobertura |
-
-`mvn clean verify` ejecuta las pruebas y genera el informe de cobertura en `target/site/jacoco/index.html`. Para generar la referencia de la API, ejecuta `mvn javadoc:javadoc`.
-
-<details>
-<summary>Actualizar el sitio a partir de la plantilla y los recursos</summary>
-
-Usa Python 3.10 o posterior desde la raíz del repositorio.
+Para ensayar sin modificar el perfil habitual, inicia la aplicación con un directorio independiente.
 
 ```sh
-python -m pip install markdown-it-py==4.0.0
-python tools/generar_sitio.py
+java "-Druc.home=ensayo" -jar target/radar.jar
 ```
 
-El generador conserva los capítulos incluidos en el HTML y actualiza los que tengan una fuente local disponible. También incorpora las capturas, los diagramas y las transiciones de estado. Revisa el resultado en el navegador y guarda los cambios de `docs/index.html` junto con los de la plantilla.
+1. **Busca La Boquilla.** Al iniciar un perfil nuevo se crean 50 reportes simulados. El mapa muestra 44 porque oculta los seis descartados.
+2. **Abre el caso 15.** El basurero de mayor prioridad suma 90 puntos. La severidad aporta 60, la antigüedad 15, la quema 10 y otro reporte cercano 5.
+3. **Consulta Estadísticas.** Los 39 reportes activos se agrupan en 23 puntos. La diferencia corresponde a 16 avisos adicionales en esos lugares.
+4. **Crea un reporte.** En Mi ubicación, carga el [recorrido GPX simulado](demo/recorrido_demo.gpx). Guarda el aviso, verifícalo y selecciona un área para pasarlo a gestión.
+5. **Exporta los resultados.** En Archivos, usa CSV para una hoja de cálculo, GeoJSON para un mapa o JSON para incluir el historial. El respaldo ZIP conserva la base y las fotografías.
 
-</details>
+## Recursos del proyecto
+
+- [Código fuente](src/main/) y [pruebas JUnit](src/test/). El informe de cobertura queda en `target/site/jacoco/index.html` después de ejecutar `mvn clean verify`.
+- [Diagrama de clases editable](diagramas/diagrama_clases.drawio) · [Imagen del diagrama](diagramas/diagrama_clases.png) · [Fuentes PlantUML](diagramas/fuente/).
+- [Datos de demostración](demo/) y [ejemplo de extensión para alumbrado](ejemplos/alumbrado/).
 
 ---
 
 **Universidad de Cartagena** · Ingeniería de Sistemas · Programación Orientada a Objetos 2026-2
 
-Santiago Torres, Estiben Yesid y Jeishler Yepes · [Bibliotecas y licencias](THIRD_PARTY.md)
+Santiago Torres, Estiben Yesid y Jeishler Yepes

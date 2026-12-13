@@ -3,15 +3,12 @@
 !/.gitattributes
 !/.gitignore
 !/README.md
-!/CHANGELOG.md
-!/THIRD_PARTY.md
 !/pom.xml
 !/src/
 !/demo/
 !/diagramas/
 !/docs/
 !/ejemplos/
-!/tools/
 
 # Entornos locales, editores y compilación
 **/.*/
@@ -34,6 +31,12 @@ Thumbs.db
 /docs/*
 !/docs/index.html
 !/docs/.nojekyll
+!/docs/mapa.webp
+
+# El portal ya incorpora las vistas UML exportadas.
+/diagramas/export/
+/diagramas/drawio/
+/diagramas/arquitectura.png
 
 # Configuración privada y datos de ejecución
 .env
