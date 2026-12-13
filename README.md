@@ -3,6 +3,19 @@ Santiago Torres, Estiben Yesid, Jeishler Yepes
 
 Aplicación local de escritorio para registrar y priorizar basureros satélite, inundaciones y daños viales. Usa Java 21, Swing y SQLite.
 
+## Documentación interactiva
+
+Descarga [la guía en HTML](docs/index.html) y abre el archivo en un navegador. Funciona sin conexión y contiene el manual, los diagramas UML, un simulador de estados y una calculadora de prioridad. Pulsa **Ctrl + K** para buscar. En macOS usa **⌘ + K**.
+
+Para actualizar la guía después de editar los capítulos Markdown, los diagramas o la plantilla de `tools/web`, ejecuta estos comandos desde la raíz del repositorio con Python 3.10 o posterior.
+
+```sh
+python -m pip install markdown-it-py==4.0.0
+python tools/generar_sitio.py
+```
+
+El generador crea `docs/index.html`. Guarda el archivo actualizado junto con las fuentes. Para añadir una sección nueva, registra su clave en `GROUPS` dentro del generador. El sitio puede servirse directamente desde `docs/`.
+
 ## Compilar y ejecutar
 
 Verifique con `mvn -v` que Maven 3.9 esté usando JDK 21. La primera compilación necesita acceso a Maven Central. Desde esta carpeta ejecute lo siguiente.

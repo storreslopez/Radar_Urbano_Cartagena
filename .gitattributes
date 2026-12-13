@@ -1,3 +1,5 @@
+docs/index.html text eol=lf -diff
+*.webp binary
 *.pdf binary
 *.png binary
 *.jpg binary

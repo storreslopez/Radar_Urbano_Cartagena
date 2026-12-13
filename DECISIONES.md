@@ -10,4 +10,5 @@ Santiago Torres, Estiben Yesid, Jeishler Yepes
 - El mapa separa su presentador de Swing. En las demás pantallas los controles de Swing delegan en servicios y coordinan parte de la interacción. El catálogo español centraliza la interfaz y los mensajes de validación proceden de las reglas del dominio.
 - Las migraciones adicionales se descubren por numeración. La demostración de ALUMBRADO se incluye como extensión separada para evitar alterar las tres especialidades originales.
 - Se comprobó el CSV en Excel y el GeoJSON con GDAL. El archivo editable de draw.io se comprobó mediante su XML y referencias y se incluyeron vistas PNG y SVG de los modelos.
+- La guía web se genera desde Markdown y recursos del proyecto. El HTML incluye las capturas, el buscador y los diagramas para permitir su consulta sin conexión. Los simuladores son ejercicios independientes y no escriben en la base de datos.
 - El informe y la presentación usan el mismo perfil de demostración como referencia para los cálculos. Las tres ilustraciones se generaron para la exposición y representan escenas ficticias. Las capturas muestran la aplicación en funcionamiento.

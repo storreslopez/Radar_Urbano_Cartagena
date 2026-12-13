@@ -17,6 +17,7 @@ Santiago Torres, Estiben Yesid, Jeishler Yepes
 |Logback|EPL 1.0 o LGPL 2.1|
 |JUnit Jupiter y JaCoCo|EPL 2.0|
 |PlantUML, usado para generar diagramas|GPL según la distribución estándar|
+|markdown-it-py 4.0.0, compilación de la guía web|[MIT](https://github.com/executablebooks/markdown-it-py/blob/master/LICENSE)|
 |Iconos de navegación|Diseño original del proyecto|
 |Cartografía opcional|© Colaboradores de OpenStreetMap, [ODbL](https://www.openstreetmap.org/copyright)|
 
