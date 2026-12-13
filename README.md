@@ -12,7 +12,7 @@ mvn clean verify
 java -jar target/radar.jar
 ```
 
-Para aislar una prueba use `java "-Druc.home=prueba" -jar target/radar.jar`. El perfil habitual está en `~/.radar-urbano-cartagena`. El primer inicio genera 50 reportes ficticios. La cuadrícula y los marcadores funcionan sin internet.
+Para aislar una prueba use `java "-Druc.home=prueba" -jar target/radar.jar`. El perfil habitual está en `~/.radar-urbano-cartagena`. El primer inicio genera 50 reportes ficticios. OpenStreetMap muestra las calles automáticamente sin correo. La caché, la cuadrícula y los marcadores funcionan sin internet.
 
 ## Consultar las evidencias
 

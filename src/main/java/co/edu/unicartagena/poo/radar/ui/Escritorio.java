@@ -171,7 +171,13 @@ public final class Escritorio {
                 .ifPresent(i -> mapa.centrarEn(i.d().coord()));
         });
     presenter.observar(this::mostrarFiltrados, this::detalle);
-    tecla(f.getRootPane(), "F5", this::cargar);
+    tecla(
+        f.getRootPane(),
+        "F5",
+        () -> {
+          mapa.refrescar();
+          cargar();
+        });
     tecla(panel, "F", () -> f.search.requestFocusInWindow());
     tecla(f.getRootPane(), "control F", () -> f.search.requestFocusInWindow());
     cargar();

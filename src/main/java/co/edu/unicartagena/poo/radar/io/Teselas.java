@@ -18,32 +18,55 @@ import javax.imageio.ImageIO;
 public final class Teselas {
   private final AppConfig c;
   private final Path dir;
-  private final HttpClient http =
-      HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(4)).build();
+  private final Transporte transporte;
+  private final java.util.concurrent.Semaphore cupos = new java.util.concurrent.Semaphore(3, true);
+
+  /** Adaptador de red sustituible para probar la caché sin consultar servidores públicos. */
+  @FunctionalInterface
+  public interface Transporte {
+    Respuesta pedir(HttpRequest solicitud) throws IOException, InterruptedException;
+  }
+
+  /** Estado HTTP y contenido binario de la tesela. */
+  public record Respuesta(int estado, byte[] datos) {}
+
+  private static Transporte cliente() {
+    var http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(4)).build();
+    return req -> {
+      var r = http.send(req, HttpResponse.BodyHandlers.ofByteArray());
+      return new Respuesta(r.statusCode(), r.body());
+    };
+  }
 
   public Teselas(AppConfig cfg) {
+    this(cfg, cliente());
+  }
+
+  public Teselas(AppConfig cfg, Transporte transporte) {
+    this.transporte = transporte;
     c = cfg;
     dir = c.home.resolve("data/cache/teselas");
   }
 
   public String agente() {
-    return "RadarUrbanoCartagena/1.0 (" + c.get("contacto") + ")";
+    String contacto = c.get("contacto").strip();
+    return "RadarUrbanoCartagena/1.0" + (contacto.isBlank() ? "" : " (" + contacto + ")");
   }
 
   /** Imagen y procedencia para la barra de estado. */
   public record Imagen(BufferedImage img, boolean red) {}
 
   public Imagen leer(String key) {
-    var p = dir.resolve(Integer.toHexString(c.get("teselas").hashCode()) + "-" + key + ".png");
+    var servidor = c.get("teselas");
+    var p = dir.resolve(Integer.toHexString(servidor.hashCode()) + "-" + key + ".png");
     try {
       boolean existe = Files.isRegularFile(p);
-      if (!c.get("contacto").isBlank()
+      if (Boolean.parseBoolean(c.get("mapaEnLinea"))
           && (!existe
               || Files.getLastModifiedTime(p).toMillis()
                   < System.currentTimeMillis() - 604800000L)) {
         String[] xyz = key.split("-");
-        String url =
-            c.get("teselas").replace("{z}", xyz[0]).replace("{x}", xyz[1]).replace("{y}", xyz[2]);
+        String url = servidor.replace("{z}", xyz[0]).replace("{x}", xyz[1]).replace("{y}", xyz[2]);
         if (!url.startsWith("https://")) throw new IOException();
         var req =
             HttpRequest.newBuilder(URI.create(url))
@@ -54,13 +77,22 @@ public final class Teselas {
               "If-Modified-Since",
               java.time.format.DateTimeFormatter.RFC_1123_DATE_TIME.format(
                   Files.getLastModifiedTime(p).toInstant().atZone(ZoneOffset.UTC)));
-        var res = http.send(req.build(), HttpResponse.BodyHandlers.ofByteArray());
-        if (res.statusCode() == 304)
+        Respuesta res;
+        cupos.acquire();
+        try {
+          res = transporte.pedir(req.build());
+        } finally {
+          cupos.release();
+        }
+        if (res.estado() == 304)
           Files.setLastModifiedTime(p, java.nio.file.attribute.FileTime.from(Instant.now()));
-        if (res.statusCode() == 200 && res.body().length < 2000000) {
-          var img = ImageIO.read(new ByteArrayInputStream(res.body()));
+        if (res.estado() >= 400)
+          org.slf4j.LoggerFactory.getLogger(Teselas.class)
+              .debug("Mapa no disponible, HTTP {}", res.estado());
+        if (res.estado() == 200 && res.datos().length < 2000000) {
+          var img = ImageIO.read(new ByteArrayInputStream(res.datos()));
           if (img != null) {
-            Files.write(p, res.body());
+            Files.write(p, res.datos());
             limpiar((long) c.num("cache") * 1048576);
             return new Imagen(img, true);
           }
@@ -69,7 +101,8 @@ public final class Teselas {
     } catch (InterruptedException e) {
       Thread.currentThread().interrupt();
     } catch (Exception e) {
-      org.slf4j.LoggerFactory.getLogger(Teselas.class).debug("Tesela no disponible");
+      org.slf4j.LoggerFactory.getLogger(Teselas.class)
+          .debug("Tesela no disponible: {}", e.getClass().getSimpleName());
     }
     try {
       return new Imagen(Files.exists(p) ? ImageIO.read(p.toFile()) : null, false);

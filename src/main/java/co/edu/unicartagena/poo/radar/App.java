@@ -41,6 +41,7 @@ public final class App {
         });
 
     var cfg = new AppConfig(home);
+    if (Boolean.getBoolean("ruc.smoke")) cfg.set("mapaEnLinea", false);
 
     var tipos = new TipoIncidenciaRegistry();
     for (var proveedor : java.util.ServiceLoader.load(ProveedorTipo.class)) {
@@ -69,6 +70,7 @@ public final class App {
                           !Boolean.parseBoolean(cfg.get("oscuro")), cfg.num("escala"), true));
 
           var tasks = new SwingTaskRunner(frame::error, frame::busy);
+          var cartografia = new SwingTaskRunner(frame::error, ocupado -> {});
 
           theme.listen(
               e -> {
@@ -82,7 +84,7 @@ public final class App {
               });
 
           var tiles = new Teselas(cfg);
-          var mapa = new co.edu.unicartagena.poo.radar.ui.mapa.MapaAdapter(cfg, tiles, tasks);
+          var mapa = new co.edu.unicartagena.poo.radar.ui.mapa.MapaAdapter(cfg, tiles, cartografia);
           var desktop =
               new Escritorio(
                   frame,
@@ -90,7 +92,9 @@ public final class App {
                   tasks,
                   mapa,
                   new FotoService(cfg.home.resolve("data/fotos")),
-                  () -> new co.edu.unicartagena.poo.radar.ui.mapa.MapaAdapter(cfg, tiles, tasks),
+                  () ->
+                      new co.edu.unicartagena.poo.radar.ui.mapa.MapaAdapter(
+                          cfg, tiles, cartografia),
                   new Ubicaciones(tasks, cfg),
                   new co.edu.unicartagena.poo.radar.location.Geocodificador(),
                   tiles);

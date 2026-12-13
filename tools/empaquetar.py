@@ -7,6 +7,7 @@ from shutil import copy2
 from zipfile import ZipFile, ZIP_DEFLATED
 import argparse
 import hashlib
+import filecmp
 import os
 import xml.etree.ElementTree as ET
 
@@ -34,7 +35,8 @@ def copiar(origen, destino, excluir=()):
     assert origen.suffix.lower() not in {".db", ".db-wal", ".db-shm", ".log", ".tmp", ".pyc", ".pfx", ".key", ".pem", ".env"}, origen
     assert raiz.resolve() in destino.resolve().parents
     destino.parent.mkdir(parents=True, exist_ok=True)
-    copy2(origen, destino)
+    if not destino.is_file() or not filecmp.cmp(origen, destino, shallow=False):
+        copy2(origen, destino)
     incluidos.add(destino)
 
 doc, ppt, src, app, uml, tec, datos = [raiz / n for n in (

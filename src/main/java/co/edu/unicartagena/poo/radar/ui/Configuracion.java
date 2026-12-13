@@ -31,6 +31,7 @@ import net.miginfocom.swing.MigLayout;
 public final class Configuracion extends JScrollPane {
   private final Map<String, JTextField> campos = new LinkedHashMap<>();
   private final Escritorio app;
+  private final JCheckBox enLinea = new JCheckBox(t("mapaEnLinea"));
   private final AppConfig cfg;
   private final JPanel contenido =
       new JPanel(
@@ -78,6 +79,8 @@ public final class Configuracion extends JScrollPane {
     campo("oeste", t("oeste"));
     campo("este", t("este"));
     seccion(t("ubicacion_y_conexion"));
+    enLinea.setSelected(Boolean.parseBoolean(cfg.get("mapaEnLinea")));
+    contenido.add(enLinea, "span 4");
     campo("puerto", t("puerto_gps"));
     campo("contacto", t("contacto_publico_osm"));
     campo("teselas", t("servidor_de_teselas"));
@@ -101,7 +104,7 @@ public final class Configuracion extends JScrollPane {
                     v -> app.mapa.refrescar());
             }),
         "span 2,growx");
-    contenido.add(etiqueta(t("sin_contacto_osm_se_usa_la_cache_o_la_cuadric")), "span 4");
+    contenido.add(etiqueta(t("ayudaMapaEnLinea")), "span 4");
     contenido.add(boton(t("entidades"), this::editarEntidades), "span 2,growx");
     seccion(t("datos_locales"));
     contenido.add(etiqueta(cfg.home), "span 2");
@@ -188,6 +191,7 @@ public final class Configuracion extends JScrollPane {
       new Coordenada(b.norte(), b.este());
       if (b.sur() >= b.norte() || b.oeste() >= b.este())
         throw new IllegalArgumentException(t("revise_los_limites_de_la_ciudad_"));
+      cfg.set("mapaEnLinea", enLinea.isSelected());
       campos.forEach((k, v) -> cfg.set(k, v.getText().strip()));
       tema.apply(Boolean.parseBoolean(cfg.get("oscuro")), cfg.num("escala"), false);
       app.tasks.run(

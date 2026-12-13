@@ -51,6 +51,7 @@ class CalidadTest {
             .getFirst()
             .fuente());
     cfg.set("contacto", "");
+    cfg.set("mapaEnLinea", false);
     assertNull(tiles.leer("12-10-10").img());
     var ruta =
         dir.resolve(
@@ -73,6 +74,54 @@ class CalidadTest {
       if (cuerpo.startsWith("GPGGA")) assertTrue(loc.isEmpty());
       else assertEquals(-10, loc.orElseThrow().coord().lat());
     }
+  }
+
+  @Test
+  void mapaAutomaticoConCacheYRespaldoLocal() throws Exception {
+    var cfg = new AppConfig(dir);
+    assertTrue(cfg.get("contacto").isBlank());
+    var consultas = new java.util.ArrayList<java.net.http.HttpRequest>();
+    var bytes = new ByteArrayOutputStream();
+    ImageIO.write(new BufferedImage(256, 256, BufferedImage.TYPE_INT_RGB), "png", bytes);
+    var tiles =
+        new Teselas(
+            cfg,
+            req -> {
+              consultas.add(req);
+              return switch (consultas.size()) {
+                case 1 -> new Teselas.Respuesta(200, bytes.toByteArray());
+                case 2 -> new Teselas.Respuesta(304, new byte[0]);
+                default -> throw new IOException("Sin conexión simulada");
+              };
+            });
+    String clave = "12-1188-1928";
+    assertTrue(tiles.leer(clave).red());
+    var primera = consultas.getFirst();
+    assertEquals("https://tile.openstreetmap.org/12/1188/1928.png", primera.uri().toString());
+    assertEquals(
+        "RadarUrbanoCartagena/1.0", primera.headers().firstValue("User-Agent").orElseThrow());
+    var cache = tiles.leer(clave);
+    assertFalse(cache.red());
+    assertEquals(256, cache.img().getWidth());
+    assertEquals(1, consultas.size());
+    Path ruta;
+    try (var archivos = Files.list(dir.resolve("data/cache/teselas"))) {
+      ruta = archivos.findFirst().orElseThrow();
+    }
+    var antes = java.nio.file.attribute.FileTime.from(Instant.now().minus(Duration.ofDays(8)));
+    Files.setLastModifiedTime(ruta, antes);
+    assertNotNull(tiles.leer(clave).img());
+    assertTrue(consultas.getLast().headers().firstValue("If-Modified-Since").isPresent());
+    assertTrue(Files.getLastModifiedTime(ruta).compareTo(antes) > 0);
+    Files.setLastModifiedTime(ruta, antes);
+    assertNotNull(tiles.leer(clave).img());
+    assertNull(tiles.leer("12-1189-1928").img());
+    cfg.set("mapaEnLinea", false);
+    assertNotNull(tiles.leer(clave).img());
+    assertNull(tiles.leer("12-1190-1928").img());
+    assertEquals(4, consultas.size());
+    cfg.set("contacto", "contacto@example.invalid");
+    assertTrue(tiles.agente().contains("contacto@example.invalid"));
   }
 
   @Test

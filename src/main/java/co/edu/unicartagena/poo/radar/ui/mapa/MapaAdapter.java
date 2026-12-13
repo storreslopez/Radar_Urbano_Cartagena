@@ -36,6 +36,7 @@ import org.jxmapviewer.viewer.*;
 /** Traduce coordenadas, pinta símbolos y solicita únicamente las teselas en pantalla. */
 public final class MapaAdapter extends JXMapViewer implements MapaPort {
   private final TaskRunner tasks;
+  private int generacion;
   private final Teselas tiles;
   private final Map<String, Teselas.Imagen> memoria =
       new LinkedHashMap<>() {
@@ -221,6 +222,7 @@ public final class MapaAdapter extends JXMapViewer implements MapaPort {
 
   public void refrescar() {
     radio = cfg.num("radioZona");
+    generacion++;
     memoria.clear();
     repaint();
   }
@@ -319,10 +321,12 @@ public final class MapaAdapter extends JXMapViewer implements MapaPort {
         if (x < 0 || y < 0 || x >= 1 << (19 - z) || y >= 1 << (19 - z)) continue;
         String key = (19 - z) + "-" + x + "-" + y;
         if (!memoria.containsKey(key)) {
+          int actual = generacion;
           memoria.put(key, null);
           tasks.run(
               () -> tiles.leer(key),
               v -> {
+                if (actual != generacion) return;
                 memoria.put(key, v);
                 repaint();
               });
@@ -330,7 +334,8 @@ public final class MapaAdapter extends JXMapViewer implements MapaPort {
         var img = memoria.get(key);
         if (img != null && img.img() != null) {
           g.drawImage(img.img(), x * 256 - view.x, y * 256 - view.y, null);
-          estado = img.red() ? t("en_linea") : t("cache");
+          if (img.red()) estado = t("en_linea");
+          else if (estado.equals(t("sin_mapa_base"))) estado = t("cache");
         }
       }
     if (!base.equals(estado)) {
