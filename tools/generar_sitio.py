@@ -5,11 +5,12 @@ import json
 import re
 from pathlib import Path
 from markdown_it import MarkdownIt
+from verificar_encabezados import autores as AUTHORS
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / 'docs'
 WEB = ROOT / 'tools' / 'web'
-AUTHORS = ', '.join((ROOT / 'INTEGRANTES.md').read_text('utf8').splitlines())
+INDEX = DOCS / 'index.html'
 MD = MarkdownIt('commonmark', {'html': False}).enable('table')
 PAGES = {}
 NAMES = {}
@@ -17,7 +18,7 @@ GROUPS = [
     ('Primeros pasos', '01 12 11 07 ERRORES'),
     ('Trabajo de campo', '05 MAPA UBICACION CONSULTA PRIORIDAD estados ZONAS 06 ARCHIVOS 08 PRIVACIDAD'),
     ('Desarrollo', '03 uml 04 10 AGREGAR_TIPO 02 09 COBERTURA REFERENCIAS'),
-    ('Proyecto', '00 13 14 15 DATOS PENDIENTES DECISIONES THIRD_PARTY'),
+    ('Proyecto', '00 13 14 15 DATOS PENDIENTES THIRD_PARTY'),
     ('Decisiones técnicas', ' '.join(f'{n:04}' for n in range(1,10))),
 ]
 TITLES = {
@@ -26,12 +27,21 @@ TITLES = {
     '13':'Guion de sustentación', '10':'SOLID y POO', 'MAPA':'Mapa sin conexión',
     'CONSULTA':'Filtros y búsqueda', 'ARCHIVOS':'Intercambio de archivos',
     '04':'Dominio y datos', 'DATOS':'Datos de demostración', 'REFERENCIAS':'Índice de métodos',
-    'DECISIONES':'Decisiones del proyecto', '05':'Geolocalización y mapa',
+    '05':'Geolocalización y mapa',
     '12':'Instalación', '11':'Manual de usuario',
 }
 ALIASES = {'GUION_DEMO':'13','ESCENARIOS_CAPTURAS':'14','ARQUITECTURA':'03',
            'MODELO_DATOS':'04','SOLID_Y_POO':'10'}
-FILES = sorted(DOCS.glob('*.md')) + sorted((DOCS/'adr').glob('*.md')) + [ROOT/'DECISIONES.md',ROOT/'THIRD_PARTY.md']
+FILES = sorted(DOCS.glob('*.md')) + sorted((DOCS/'adr').glob('*.md')) + [ROOT/'THIRD_PARTY.md']
+# Un clon contiene la guía compilada. Las fuentes locales tienen preferencia.
+if INDEX.exists():
+    inicio = '<script id="content" type="application/json">'
+    contenido = INDEX.read_text('utf8').partition(inicio)[2].partition('</script>')[0]
+    existentes = json.loads(contenido)['pages']
+    for _, ids in GROUPS:
+        for key in ids.split():
+            if key in existentes:
+                PAGES[key] = existentes[key]
 for path in FILES:
     key = path.stem.partition('-')[0]
     NAMES[path.name] = ALIASES.get(key,key)
@@ -68,12 +78,13 @@ transitions={k:v.split(', ') if v else [] for k,v in re.findall(r'case (\w+) -> 
 assert len(transitions)==5 and len(diagrams)==14 and len(screens)==4
 demo=json.loads((ROOT/'demo/simulacion_50.json').read_text('utf8'))['incidentes']
 case=next(x['datos'] for x in demo if x['datos']['id']==15)
-data=dict(pages=PAGES,groups=groups,diagrams=diagrams,screens=screens,states=transitions,
+ordenadas = {k:PAGES[k] for _, keys in groups for k in keys}
+data=dict(pages=ordenadas,groups=groups,diagrams=diagrams,screens=screens,states=transitions,
           authors=AUTHORS,case={k:case[k] for k in ['id','severidad','prioridad','barrio']})
 site=(WEB/'portal.html').read_text('utf8')
 for name in ['estilos.css','portal.js','mapa.svg']:
     site=site.replace('@@'+name+'@@',(WEB/name).read_text('utf8'))
 site=site.replace('@@data@@',json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c'))
 assert '@@' not in site
-(DOCS/'index.html').write_text(site,encoding='utf8',newline='\n')
+INDEX.write_text(site,encoding='utf8',newline='\n')
 print(f'{len(PAGES)} secciones, {len(diagrams)} diagramas y {len(screens)} capturas en docs/index.html')

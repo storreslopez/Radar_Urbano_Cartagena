@@ -6,7 +6,7 @@ from pathlib import Path
 import csv,re
 from collections import defaultdict
 b=Path(__file__).resolve().parents[1]
-autores=', '.join((b/'INTEGRANTES.md').read_text(encoding='utf8').splitlines())
+from verificar_encabezados import autores
 valores=defaultdict(lambda:[0,0])
 for r in csv.DictReader((b/'target/site/jacoco/jacoco.csv').open(encoding='utf8')):
     capa=r['PACKAGE'].split('radar')[-1].strip('.').split('.')[0]

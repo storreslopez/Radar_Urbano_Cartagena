@@ -4,8 +4,6 @@
 !/.gitignore
 !/README.md
 !/CHANGELOG.md
-!/DECISIONES.md
-!/INTEGRANTES.md
 !/THIRD_PARTY.md
 !/pom.xml
 !/src/
@@ -32,7 +30,10 @@ __pycache__/
 *~
 .DS_Store
 Thumbs.db
-/docs/api/
+# Publicación estática de la guía
+/docs/*
+!/docs/index.html
+!/docs/.nojekyll
 
 # Configuración privada y datos de ejecución
 .env

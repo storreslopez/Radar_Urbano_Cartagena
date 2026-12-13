@@ -1,39 +1,91 @@
 # Radar Urbano Cartagena
-Santiago Torres, Estiben Yesid, Jeishler Yepes
 
-Aplicación local de escritorio para registrar y priorizar basureros satélite, inundaciones y daños viales. Usa Java 21, Swing y SQLite.
+**Aplicación de escritorio para registrar, ubicar y priorizar incidentes en Cartagena de Indias.** Permite hacer seguimiento a basureros satélite, inundaciones y daños viales desde el primer aviso hasta su resolución.
 
-## Documentación interactiva
+[Descargar la guía interactiva](https://github.com/storreslopez/Radar_Urbano_Cartagena/raw/refs/heads/main/docs/index.html) · [Ejecutar el proyecto](#ejecutar-el-proyecto) · [Probar la demo](#probar-la-demo) · [Explorar los diagramas](diagramas/export/)
 
-Descarga [la guía en HTML](docs/index.html) y abre el archivo en un navegador. Funciona sin conexión y contiene el manual, los diagramas UML, un simulador de estados y una calculadora de prioridad. Pulsa **Ctrl + K** para buscar. En macOS usa **⌘ + K**.
+![Mapa de Radar Urbano Cartagena con reportes simulados agrupados por ubicación](tools/web/capturas/city.webp)
 
-Para actualizar la guía después de editar los capítulos Markdown, los diagramas o la plantilla de `tools/web`, ejecuta estos comandos desde la raíz del repositorio con Python 3.10 o posterior.
+*Vista de la aplicación con datos ficticios. Cartografía © [Colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright).*
+
+## Ejecutar el proyecto
+
+Necesitas un **JDK 21** con entorno gráfico y **Maven 3.9**. La primera compilación descarga las dependencias de Maven Central. Comprueba con `mvn -v` que Maven usa Java 21.
+
+```sh
+git clone https://github.com/storreslopez/Radar_Urbano_Cartagena.git
+cd Radar_Urbano_Cartagena
+mvn clean verify
+java -jar target/radar.jar
+```
+
+Para los siguientes inicios basta con ejecutar el JAR con Java 21. La base SQLite, las fotos, las preferencias y la caché se guardan en `~/.radar-urbano-cartagena/`. La aplicación funciona en un solo equipo, sin cuentas ni servidor propio.
+
+## Probar la demo
+
+Para ensayar sin modificar tu perfil habitual, inicia la aplicación desde la raíz del proyecto con un directorio independiente.
+
+```sh
+java "-Druc.home=target/ensayo" -jar target/radar.jar
+```
+
+Este perfil es temporal. El comando `mvn clean` elimina el directorio `target/`.
+
+1. **Ubica un reporte.** Busca *La Boquilla* y pulsa Enter. Un perfil nuevo incluye 50 reportes simulados. La vista inicial oculta los seis descartados.
+2. **Revisa la prioridad.** Abre el primer basurero de la lista. El caso 15 obtiene 90 puntos por severidad, antigüedad, quema y cercanía a otro reporte activo.
+3. **Compara los resultados.** En Estadísticas, los 39 reportes activos se agrupan en 23 puntos. Las 16 reincidencias cuentan avisos adicionales en esos lugares.
+4. **Registra un incidente.** En Mi ubicación, carga el [recorrido GPX de ejemplo](demo/recorrido_demo.gpx). Guarda el aviso, verifícalo y selecciona un área para pasarlo a gestión.
+5. **Comparte o respalda.** Exporta la selección desde Archivos. Usa CSV para una hoja de cálculo, GeoJSON para un mapa o JSON para conservar el historial. El respaldo ZIP incluye la base y las fotos.
+
+Sin conexión, la aplicación utiliza las calles guardadas en caché. Donde falten imágenes conserva los marcadores sobre una cuadrícula.
+
+## Guía interactiva
+
+Abre [`docs/index.html`](docs/index.html) en un navegador después de clonar el repositorio o [descarga el HTML](https://github.com/storreslopez/Radar_Urbano_Cartagena/raw/refs/heads/main/docs/index.html). Es un archivo autónomo que funciona sin internet. Usa **Ctrl + K** o **⌘ + K** para buscar.
+
+- **Manual de usuario** con capturas de la aplicación y solución de problemas.
+- **Calculadora de prioridad** y **simulador de estados** para ensayar las reglas sin cambiar la base.
+- **14 diagramas UML** con zoom y descarga en SVG.
+- **Guía técnica** con arquitectura, pruebas, cobertura y ejemplos de SOLID.
+
+<details>
+<summary>Publicar la guía en GitHub Pages</summary>
+
+En la [configuración de Pages](https://github.com/storreslopez/Radar_Urbano_Cartagena/settings/pages), selecciona **Deploy from a branch**, elige la rama **main** y la carpeta **/docs**, y pulsa **Save**. Cuando termine el despliegue, la guía estará en [storreslopez.github.io/Radar_Urbano_Cartagena/](https://storreslopez.github.io/Radar_Urbano_Cartagena/).
+
+La carpeta de publicación contiene el HTML y `.nojekyll`. Pages sirve la guía estática. La aplicación Java sigue ejecutándose en el equipo del usuario.
+
+</details>
+
+## Código y pruebas
+
+| Ruta | Contenido |
+| --- | --- |
+| [src/main](src/main/) | Interfaz Swing y FlatLaf, mapa, reglas del dominio, persistencia y migraciones |
+| [src/test](src/test/) | Pruebas JUnit de contratos, geolocalización, archivos, arquitectura y accesibilidad |
+| [demo](demo/) | Reportes ficticios, recorrido GPX y sentencias NMEA simuladas |
+| [diagramas](diagramas/) | Modelo editable en draw.io y fuentes PlantUML |
+| [ejemplos/alumbrado](ejemplos/alumbrado/) | Extensión de ejemplo para incorporar un cuarto tipo de incidente |
+| [tools](tools/) | Generación de la guía, diagramas y medición de cobertura |
+
+`mvn clean verify` ejecuta las pruebas y genera el informe de cobertura en `target/site/jacoco/index.html`. Para generar la referencia de la API, ejecuta `mvn javadoc:javadoc`.
+
+<details>
+<summary>Actualizar el sitio a partir de la plantilla y los recursos</summary>
+
+Usa Python 3.10 o posterior desde la raíz del repositorio.
 
 ```sh
 python -m pip install markdown-it-py==4.0.0
 python tools/generar_sitio.py
 ```
 
-El generador crea `docs/index.html`. Guarda el archivo actualizado junto con las fuentes. Para añadir una sección nueva, registra su clave en `GROUPS` dentro del generador. El sitio puede servirse directamente desde `docs/`.
+El generador conserva los capítulos incluidos en el HTML y actualiza los que tengan una fuente local disponible. También incorpora las capturas, los diagramas y las transiciones de estado. Revisa el resultado en el navegador y guarda los cambios de `docs/index.html` junto con los de la plantilla.
 
-## Compilar y ejecutar
+</details>
 
-Verifique con `mvn -v` que Maven 3.9 esté usando JDK 21. La primera compilación necesita acceso a Maven Central. Desde esta carpeta ejecute lo siguiente.
+---
 
-```sh
-mvn clean verify
-java -jar target/radar.jar
-```
+**Universidad de Cartagena** · Ingeniería de Sistemas · Programación Orientada a Objetos 2026-2
 
-Para aislar una prueba use `java "-Druc.home=prueba" -jar target/radar.jar`. El perfil habitual está en `~/.radar-urbano-cartagena`. El primer inicio genera 50 reportes ficticios. OpenStreetMap muestra las calles automáticamente sin correo. La caché, la cuadrícula y los marcadores funcionan sin internet.
-
-## Consultar las evidencias
-
-- [Índice de los 16 capítulos](docs/00-indice.md) y [manual](docs/11-manual-de-usuario.md)
-- [Diseño y SOLID](docs/10-solid-y-poo.md) y [ejemplo compilable de alumbrado](docs/AGREGAR_TIPO.md)
-- [Guion](docs/13-guion-de-sustentacion.md) y [procedencia](docs/DATOS.md)
-- [Pruebas](docs/09-pruebas.md) y [decisiones](DECISIONES.md)
-
-Use `mvn javadoc:javadoc` para generar la referencia de la API. Después de verify, `python tools/medir.py` calcula la cobertura de las capas requeridas y actualiza las referencias al código. El listado detallado de pruebas queda en target/surefire-reports.
-
-La herramienta de empaquetado es para preparar la distribución académica desde el proyecto de autoría. Requiere los archivos de Office y el lanzador en entregables, las imágenes UML en diagramas, Javadoc y un entorno Java para Windows indicado con `--java`. Estos recursos de distribución se suministran por separado en las carpetas 01, 02, 04, 05 y 06 del ZIP. Maven solo necesita la carpeta de código.
+Santiago Torres, Estiben Yesid y Jeishler Yepes · [Bibliotecas y licencias](THIRD_PARTY.md)
