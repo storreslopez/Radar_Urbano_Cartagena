@@ -4,7 +4,9 @@
 
 **[Abrir la guía interactiva](https://storreslopez.github.io/Radar_Urbano_Cartagena/)** · [Manual](https://storreslopez.github.io/Radar_Urbano_Cartagena/#11) · [Diagramas UML](https://storreslopez.github.io/Radar_Urbano_Cartagena/#uml) · [Guion de sustentación](https://storreslopez.github.io/Radar_Urbano_Cartagena/#13)
 
-[![Mapa de Radar Urbano Cartagena con reportes simulados](docs/mapa.webp)](https://storreslopez.github.io/Radar_Urbano_Cartagena/)
+[![Ver la demostración de Radar Urbano Cartagena en 1 minuto y 7 segundos](docs/demo.webp)](https://storreslopez.github.io/Radar_Urbano_Cartagena/#video)
+
+**[▶ Ver la demostración con capítulos](https://storreslopez.github.io/Radar_Urbano_Cartagena/#video)** · [Abrir el MP4 en Full HD](https://storreslopez.github.io/Radar_Urbano_Cartagena/demo.mp4) · [Ver el mapa de incidentes](docs/mapa.webp)
 
 *Aplicación de escritorio desarrollada en Java 21 con Swing, FlatLaf y SQLite. Datos ficticios. Cartografía © [Colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright).*
 
@@ -34,6 +36,8 @@ java -jar target/radar.jar
 Después de compilar, puedes iniciar el JAR con Java 21 sin abrir un IDE. La base de datos, las fotos, las preferencias y la caché se guardan en `~/.radar-urbano-cartagena/`. Si se interrumpe la conexión, el mapa conserva los marcadores y muestra las calles guardadas o una cuadrícula.
 
 ## Demostración en clase
+
+En el video puedes ir directamente al [cálculo de prioridad](https://storreslopez.github.io/Radar_Urbano_Cartagena/#video/18), al [registro de un incidente](https://storreslopez.github.io/Radar_Urbano_Cartagena/#video/31.8) o a las [estadísticas](https://storreslopez.github.io/Radar_Urbano_Cartagena/#video/48).
 
 Para ensayar sin modificar el perfil habitual, inicia la aplicación con un directorio independiente.
 

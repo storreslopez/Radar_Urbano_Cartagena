@@ -59,3 +59,7 @@ Thumbs.db
 *.mp4
 *.pptx
 *.docx
+
+# Solo la demostración publicada en Pages
+!/docs/demo.mp4
+!/docs/demo.webp
